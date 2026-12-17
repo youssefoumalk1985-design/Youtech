@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فنادق مراكش — إحصائيات ومواقع</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, "Segoe UI", Tahoma, sans-serif; background: #faf6f0; color: #2b2118; }
+  header { background: linear-gradient(135deg, #8a3b12, #c05621); color: #fff; padding: 32px 20px; text-align: center; }
+  header h1 { font-size: 2rem; margin-bottom: 8px; }
+  header p { opacity: .9; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 20px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin: 20px 0; }
+  .stat { background: #fff; border-radius: 14px; padding: 18px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  .stat b { display: block; font-size: 1.9rem; color: #c05621; }
+  .stat span { color: #7a6a5c; font-size: .9rem; }
+  .bar-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; font-size: .9rem; }
+  .bar-row .label { width: 90px; text-align: left; }
+  .bar { flex: 1; background: #efe6da; border-radius: 8px; height: 16px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: #c05621; border-radius: 8px; }
+  .panel { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.06); margin-bottom: 20px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+  .filters input, .filters select { flex: 1; min-width: 160px; padding: 12px; border: 1px solid #ddd2c4; border-radius: 10px; font-size: 1rem; background: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.06); display: flex; flex-direction: column; gap: 8px; }
+  .card h3 { font-size: 1.1rem; }
+  .stars { color: #e8a020; letter-spacing: 2px; }
+  .area { color: #7a6a5c; font-size: .92rem; }
+  .card a { margin-top: auto; display: inline-block; text-align: center; background: #c05621; color: #fff; text-decoration: none; padding: 10px; border-radius: 10px; font-weight: 600; }
+  .card a:hover { background: #8a3b12; }
+  footer { text-align: center; color: #7a6a5c; padding: 26px; font-size: .88rem; }
+  .empty { text-align: center; color: #7a6a5c; padding: 40px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🏨 فنادق مراكش</h1>
+  <p>إحصائيات ومواقع أهم فنادق المدينة الحمراء — ابحث، صفِّ، وامشِ للفندق</p>
+</header>
+<div class="wrap">
+  <div class="stats" id="stats"></div>
+  <div class="panel">
+    <h2 style="margin-bottom:12px">التوزيع حسب عدد النجوم</h2>
+    <div id="bars"></div>
+  </div>
+  <div class="filters">
+    <input id="q" type="search" placeholder="ابحث باسم الفندق...">
+    <select id="stars"><option value="">كل النجوم</option><option value="5">5 نجوم</option><option value="4">4 نجوم</option><option value="3">3 نجوم</option></select>
+    <select id="area"><option value="">كل المناطق</option></select>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>ما لقينا حتى فندق بهاد المعايير.</p>
+</div>
+<footer>مشروع يوسف أومالك — النسخة الأولى. المعلومات تقريبية وقابلة للتحديث.</footer>
+<script>
+const hotels = [
+  {name:"La Mamounia", stars:5, area:"المدينة القديمة"},
+  {name:"Royal Mansour Marrakech", stars:5, area:"المدينة القديمة"},
+  {name:"Palais Namaskar", stars:5, area:"طريق أوريكا"},
+  {name:"Fairmont Royal Palm Marrakech", stars:5, area:"طريق أمزميز"},
+  {name:"Four Seasons Resort Marrakech", stars:5, area:"الحي الشتوي"},
+  {name:"Mandarin Oriental, Marrakech", stars:5, area:"النخيل"},
+  {name:"Sofitel Marrakech Lounge & Spa", stars:5, area:"الحي الشتوي"},
+  {name:"Mövenpick Hotel Mansour Eddahbi", stars:5, area:"الحي الشتوي"},
+  {name:"Kenzi Rose Garden", stars:5, area:"الحي الشتوي"},
+  {name:"Es Saadi Marrakech Resort", stars:5, area:"الحي الشتوي"},
+  {name:"Selman Marrakech", stars:5, area:"طريق أمزميز"},
+  {name:"Amanjena", stars:5, area:"طريق ورزازات"},
+  {name:"The Oberoi, Marrakech", stars:5, area:"طريق فاس"},
+  {name:"Park Hyatt Marrakech", stars:5, area:"النخيل"},
+  {name:"Radisson Blu Hotel, Marrakech Carré Eden", stars:4, area:"جيليز"},
+  {name:"Novotel Marrakech Hivernage", stars:4, area:"الحي الشتوي"},
+  {name:"Hôtel & Ryad Art Place Marrakech", stars:4, area:"المدينة القديمة"},
+  {name:"ibis Marrakech Palmeraie", stars:3, area:"النخيل"},
+  {name:"Hotel Meriem", stars:3, area:"جيليز"},
+  {name:"Riad Yasmine", stars:3, area:"المدينة القديمة"}
+];
+const grid = document.getElementById('grid');
+const areaSel = document.getElementById('area');
+[...new Set(hotels.map(h=>h.area))].sort().forEach(a=>{
+  const o=document.createElement('option'); o.value=a; o.textContent=a; areaSel.appendChild(o);
+});
+function renderStats(){
+  const total = hotels.length;
+  const five = hotels.filter(h=>h.stars===5).length;
+  const areas = new Set(hotels.map(h=>h.area)).size;
+  const avg = (hotels.reduce((s,h)=>s+h.stars,0)/total).toFixed(1);
+  document.getElementById('stats').innerHTML = `
+    <div class="stat"><b>${total}</b><span>فندق في القائمة</span></div>
+    <div class="stat"><b>${five}</b><span>فندق 5 نجوم</span></div>
+    <div class="stat"><b>${areas}</b><span>منطقة</span></div>
+    <div class="stat"><b>${avg}</b><span>متوسط النجوم</span></div>`;
+  document.getElementById('bars').innerHTML = [5,4,3].map(s=>{
+    const n = hotels.filter(h=>h.stars===s).length;
+    return `<div class="bar-row"><span class="label">${s} نجوم (${n})</span><div class="bar"><i style="width:${n/total*100}%"></i></div></div>`;
+  }).join('');
+}
+function render(){
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const st = document.getElementById('stars').value;
+  const ar = areaSel.value;
+  const list = hotels.filter(h =>
+    (!q || h.name.toLowerCase().includes(q)) &&
+    (!st || h.stars === +st) &&
+    (!ar || h.area === ar));
+  grid.innerHTML = list.map(h=>`
+    <div class="card">
+      <h3>${h.name}</h3>
+      <div class="stars">${'★'.repeat(h.stars)}${'☆'.repeat(5-h.stars)}</div>
+      <div class="area">📍 ${h.area} — مراكش</div>
+      <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name + ' Marrakech')}">الموقع في الخريطة</a>
+    </div>`).join('');
+  document.getElementById('empty').hidden = list.length > 0;
+}
+['q','stars','area'].forEach(id=>document.getElementById(id).addEventListener('input', render));
+renderStats(); render();
+</script>
+</body>
+</html>
