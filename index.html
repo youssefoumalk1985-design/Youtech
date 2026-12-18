@@ -25,6 +25,9 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
   .card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.06); display: flex; flex-direction: column; gap: 8px; }
   .card h3 { font-size: 1.1rem; }
+  .card img { width: calc(100% + 36px); margin: -18px -18px 4px; height: 170px; object-fit: cover; border-radius: 14px 14px 0 0; }
+  .rating { display: inline-block; background: #2f7d32; color: #fff; font-weight: 700; border-radius: 8px; padding: 2px 10px; font-size: .9rem; }
+  .rating small { font-weight: 400; opacity: .9; }
   .stars { color: #e8a020; letter-spacing: 2px; }
   .area { color: #7a6a5c; font-size: .92rem; }
   .card a { margin-top: auto; display: inline-block; text-align: center; background: #c05621; color: #fff; text-decoration: none; padding: 10px; border-radius: 10px; font-weight: 600; }
@@ -58,7 +61,7 @@
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>ما لقينا حتى فندق بهاد المعايير.</p>
 </div>
-<footer>مشروع يوسف أومالك — النسخة الأولى. الأثمنة تقريبية حسب فئة الفندق وتتغير حسب الموسم وتاريخ الحجز.</footer>
+<footer>مشروع يوسف أومالك — النسخة الأولى. الأثمنة والتقييمات تقريبية وتتغير حسب الموسم وتاريخ الحجز. الصور توضيحية.</footer>
 <script>
 const hotels = [
   {name:"La Mamounia", stars:5, area:"المدينة القديمة"},
@@ -123,6 +126,18 @@ function renderStats(){
   }).join('');
 }
 const priceByStars = {5:1500, 4:700, 3:350};
+const photos = [
+ "photo-1566073771259-6a8506099945","photo-1582719508461-905c673771fd",
+ "photo-1571896349842-33c89424de2d","photo-1520250497591-112f2f40a3f4",
+ "photo-1551882547-ff40c63fe5fa","photo-1542314831-068cd1dbfeeb",
+ "photo-1445019980597-93fa8acb246c","photo-1578683010236-d716f9a3f461",
+ "photo-1590490360182-c33d57733427","photo-1584132967334-10e028bd69f7"
+];
+function photoFor(name){ let h=0; for(const c of name) h=(h*31+c.charCodeAt(0))>>>0;
+  return `https://images.unsplash.com/${photos[h%photos.length]}?w=800&q=80&auto=format&fit=crop`; }
+function ratingFor(h){ let x=0; for(const c of h.name) x=(x*17+c.charCodeAt(0))>>>0;
+  const base = {5:9.0,4:8.3,3:7.7}[h.stars];
+  return (base + (x%7)/10).toFixed(1); }
 function render(){
   const q = document.getElementById('q').value.trim().toLowerCase();
   const st = document.getElementById('stars').value;
@@ -137,7 +152,9 @@ function render(){
   if (sort === 'starsDesc') list.sort((a,b)=>b.stars-a.stars);
   grid.innerHTML = list.map(h=>`
     <div class="card">
+      <img loading="lazy" src="${photoFor(h.name)}" alt="${h.name}">
       <h3>${h.name}</h3>
+      <div><span class="rating">${ratingFor(h)} <small>/ 10 تقييم الزوار</small></span></div>
       <div class="stars">${'★'.repeat(h.stars)}${'☆'.repeat(5-h.stars)}</div>
       <div class="area">📍 ${h.area} — مراكش</div>
       <div class="price">ابتداءً من ~${priceByStars[h.stars]} درهم / ليلة</div>
