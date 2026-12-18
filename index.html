@@ -101,61 +101,61 @@
 <footer><b>Youssef Oumalk</b> © 2026 — فنادق مراكش. مشروع من إعداد وتطوير يوسف أومالك، مراكش، المغرب 🇲🇦<br> الأثمنة والتقييمات تقريبية وتتغير حسب الموسم وتاريخ الحجز. بعض الصور حقيقية من Wikimedia Commons والباقي توضيحي حتى تتوفر صور مرخصة لكل فندق. المسافات تقريبية حسب المنطقة.</footer>
 <script>
 const hotels = [
-  {name:"La Mamounia", stars:5, area:"المدينة القديمة"},
-  {name:"Royal Mansour Marrakech", stars:5, area:"المدينة القديمة"},
-  {name:"Palais Namaskar", stars:5, area:"طريق أوريكا"},
-  {name:"Fairmont Royal Palm Marrakech", stars:5, area:"طريق أمزميز"},
-  {name:"Four Seasons Resort Marrakech", stars:5, area:"الحي الشتوي"},
-  {name:"Mandarin Oriental, Marrakech", stars:5, area:"النخيل"},
-  {name:"Sofitel Marrakech Lounge & Spa", stars:5, area:"الحي الشتوي"},
-  {name:"Mövenpick Hotel Mansour Eddahbi", stars:5, area:"الحي الشتوي"},
-  {name:"Kenzi Rose Garden", stars:5, area:"الحي الشتوي"},
-  {name:"Es Saadi Marrakech Resort", stars:5, area:"الحي الشتوي"},
-  {name:"Selman Marrakech", stars:5, area:"طريق أمزميز"},
-  {name:"Amanjena", stars:5, area:"طريق ورزازات"},
-  {name:"The Oberoi, Marrakech", stars:5, area:"طريق فاس"},
-  {name:"Park Hyatt Marrakech", stars:5, area:"النخيل"},
-  {name:"Radisson Blu Hotel, Marrakech Carré Eden", stars:4, area:"جيليز"},
-  {name:"Novotel Marrakech Hivernage", stars:4, area:"الحي الشتوي"},
-  {name:"Hôtel & Ryad Art Place Marrakech", stars:4, area:"المدينة القديمة"},
-  {name:"ibis Marrakech Palmeraie", stars:3, area:"النخيل"},
-  {name:"Hotel Meriem", stars:3, area:"جيليز"},
-  {name:"Riad Yasmine", stars:3, area:"المدينة القديمة"},
-  {name:"La Sultana Marrakech", stars:5, area:"المدينة القديمة"},
-  {name:"El Fenn", stars:5, area:"المدينة القديمة"},
-  {name:"Les Jardins de la Koutoubia", stars:5, area:"المدينة القديمة"},
-  {name:"Dar Rhizlane", stars:5, area:"الحي الشتوي"},
-  {name:"Hôtel & Spa Le Naoura", stars:5, area:"الحي الشتوي"},
-  {name:"The Pearl Marrakech", stars:5, area:"الحي الشتوي"},
-  {name:"Pickalbatros Palmeraie Golf Palace", stars:5, area:"النخيل"},
-  {name:"Barceló Palmeraie", stars:5, area:"النخيل"},
-  {name:"Be Live Collection Marrakech Adults Only", stars:5, area:"النخيل"},
-  {name:"Kenzi Menara Palace", stars:5, area:"أكدال"},
-  {name:"Adam Park Marrakech", stars:5, area:"أكدال"},
-  {name:"Grand Mogador Agdal", stars:5, area:"أكدال"},
-  {name:"Riu Tikida Garden", stars:4, area:"النخيل"},
-  {name:"Iberostar Waves Club Palmeraie Marrakech", stars:4, area:"النخيل"},
-  {name:"Aqua Fun Club Marrakech", stars:4, area:"طريق أوريكا"},
-  {name:"Opera Plaza Hotel Marrakech", stars:4, area:"الحي الشتوي"},
-  {name:"Diwane Hotel & Spa Marrakech", stars:4, area:"جيليز"},
-  {name:"Zalagh Kasbah Hotel & Spa", stars:4, area:"أكدال"},
-  {name:"Imperial Plaza Hotel Marrakech", stars:4, area:"الحي الشتوي"},
-  {name:"Hotel Oudaya", stars:3, area:"جيليز"},
-  {name:"Riad Yasmine", stars:4, area:"المدينة القديمة", type:"riad"},
-  {name:"Riad Kniza", stars:5, area:"المدينة القديمة", type:"riad"},
-  {name:"Riad BE Marrakech", stars:4, area:"المدينة القديمة", type:"riad"},
-  {name:"Riad Dar Anika", stars:5, area:"المدينة القديمة", type:"riad"},
-  {name:"Riad Dar Justo", stars:4, area:"المدينة القديمة", type:"riad"},
-  {name:"Jnane Tamsna", stars:5, area:"النخيل", type:"villa"},
-  {name:"Villa Taj Marrakech", stars:5, area:"طريق فاس", type:"villa"},
-  {name:"Dar Sabra", stars:5, area:"النخيل", type:"villa"},
-  {name:"Villa Makassar", stars:5, area:"طريق فاس", type:"villa"},
-  {name:"Villa des Trois Golfs", stars:4, area:"النخيل", type:"villa"},
-  {name:"Les Jardins de la Koutoubia", stars:5, area:"المدينة القديمة", type:"residence"},
-  {name:"Résidence Dar Lamia", stars:4, area:"الحي الشتوي", type:"residence"},
-  {name:"Palmeraie Village", stars:4, area:"النخيل", type:"residence"},
-  {name:"Appart Hotel Amina", stars:3, area:"جيليز", type:"residence"},
-  {name:"Résidence Al Qaria Assiyahia", stars:3, area:"أكدال", type:"residence"}
+  {name:"La Mamounia", stars:5, area:"المدينة القديمة", price:[5400,7500]},
+  {name:"Royal Mansour Marrakech", stars:5, area:"المدينة القديمة", price:[21000,27500]},
+  {name:"Palais Namaskar", stars:5, area:"طريق أوريكا", price:[3200,5500]},
+  {name:"Fairmont Royal Palm Marrakech", stars:5, area:"طريق أمزميز", price:[4000,7000]},
+  {name:"Four Seasons Resort Marrakech", stars:5, area:"الحي الشتوي", price:[6500,10500]},
+  {name:"Mandarin Oriental, Marrakech", stars:5, area:"النخيل", price:[11000,16000]},
+  {name:"Sofitel Marrakech Lounge & Spa", stars:5, area:"الحي الشتوي", price:[3000,4500]},
+  {name:"Mövenpick Hotel Mansour Eddahbi", stars:5, area:"الحي الشتوي", price:[1800,2800]},
+  {name:"Kenzi Rose Garden", stars:5, area:"الحي الشتوي", price:[1000,2200]},
+  {name:"Es Saadi Marrakech Resort", stars:5, area:"الحي الشتوي", price:[2000,4500]},
+  {name:"Selman Marrakech", stars:5, area:"طريق أمزميز", price:[5000,7500]},
+  {name:"Amanjena", stars:5, area:"طريق ورزازات", price:[12000,18000]},
+  {name:"The Oberoi, Marrakech", stars:5, area:"طريق فاس", price:[9500,12000]},
+  {name:"Park Hyatt Marrakech", stars:5, area:"النخيل", price:[6000,7500]},
+  {name:"Radisson Blu Hotel, Marrakech Carré Eden", stars:4, area:"جيليز", price:[2000,3250]},
+  {name:"Novotel Marrakech Hivernage", stars:4, area:"الحي الشتوي", price:[950,1900]},
+  {name:"Hôtel & Ryad Art Place Marrakech", stars:4, area:"المدينة القديمة", price:[2000,3500]},
+  {name:"ibis Marrakech Palmeraie", stars:3, area:"النخيل", price:[500,650]},
+  {name:"Hotel Meriem", stars:3, area:"جيليز", price:[650,1250]},
+  {name:"Riad Yasmine", stars:3, area:"المدينة القديمة", price:[1400,2150]},
+  {name:"La Sultana Marrakech", stars:5, area:"المدينة القديمة", price:[7500,11000]},
+  {name:"El Fenn", stars:5, area:"المدينة القديمة", price:[4900,7500]},
+  {name:"Les Jardins de la Koutoubia", stars:5, area:"المدينة القديمة", price:[2500,4500]},
+  {name:"Dar Rhizlane", stars:5, area:"الحي الشتوي", price:[3000,5000]},
+  {name:"Hôtel & Spa Le Naoura", stars:5, area:"الحي الشتوي", price:[3000,4200]},
+  {name:"The Pearl Marrakech", stars:5, area:"الحي الشتوي", price:[3800,6000]},
+  {name:"Pickalbatros Palmeraie Golf Palace", stars:5, area:"النخيل", price:[1800,3000]},
+  {name:"Barceló Palmeraie", stars:5, area:"النخيل", price:[1100,2200]},
+  {name:"Be Live Collection Marrakech Adults Only", stars:5, area:"النخيل", price:[1600,3000]},
+  {name:"Kenzi Menara Palace", stars:5, area:"أكدال", price:[1300,2500]},
+  {name:"Adam Park Marrakech", stars:5, area:"أكدال", price:[1200,2000]},
+  {name:"Grand Mogador Agdal", stars:5, area:"أكدال", price:[800,1300]},
+  {name:"Riu Tikida Garden", stars:4, area:"النخيل", price:[1500,2500]},
+  {name:"Iberostar Waves Club Palmeraie Marrakech", stars:4, area:"النخيل", price:[1250,2300]},
+  {name:"Aqua Fun Club Marrakech", stars:4, area:"طريق أوريكا", price:[1150,1800]},
+  {name:"Opera Plaza Hotel Marrakech", stars:4, area:"الحي الشتوي", price:[850,1850]},
+  {name:"Diwane Hotel & Spa Marrakech", stars:4, area:"جيليز", price:[600,950]},
+  {name:"Zalagh Kasbah Hotel & Spa", stars:4, area:"أكدال", price:[650,1100]},
+  {name:"Imperial Plaza Hotel Marrakech", stars:4, area:"الحي الشتوي", price:[450,800]},
+  {name:"Hotel Oudaya", stars:3, area:"جيليز", price:[600,950]},
+  {name:"Riad Yasmine", stars:4, area:"المدينة القديمة", type:"riad", price:[1400,2150]},
+  {name:"Riad Kniza", stars:5, area:"المدينة القديمة", type:"riad", price:[1900,3100]},
+  {name:"Riad BE Marrakech", stars:4, area:"المدينة القديمة", type:"riad", price:[1300,2400]},
+  {name:"Riad Dar Anika", stars:5, area:"المدينة القديمة", type:"riad", price:[1400,2100]},
+  {name:"Riad Dar Justo", stars:4, area:"المدينة القديمة", type:"riad", price:[1200,2200]},
+  {name:"Jnane Tamsna", stars:5, area:"النخيل", type:"villa", price:[3500,6000]},
+  {name:"Villa Taj Marrakech", stars:5, area:"طريق فاس", type:"villa", price:[8650,10750]},
+  {name:"Dar Sabra", stars:5, area:"النخيل", type:"villa", price:[1800,3200]},
+  {name:"Villa Makassar", stars:5, area:"طريق فاس", type:"villa", price:[1800,3000]},
+  {name:"Villa des Trois Golfs", stars:4, area:"النخيل", type:"villa", price:[1150,2000]},
+  {name:"Les Jardins de la Koutoubia", stars:5, area:"المدينة القديمة", type:"residence", price:[2500,4500]},
+  {name:"Résidence Dar Lamia", stars:4, area:"الحي الشتوي", type:"residence", price:[1500,2400]},
+  {name:"Palmeraie Village", stars:4, area:"النخيل", type:"residence", price:[800,1800]},
+  {name:"Appart Hotel Amina", stars:3, area:"جيليز", type:"residence", price:[700,1200]},
+  {name:"Résidence Al Qaria Assiyahia", stars:3, area:"أكدال", type:"residence", price:[1100,2050]}
 ];
 const grid = document.getElementById('grid');
 const areaSel = document.getElementById('area');
@@ -304,8 +304,8 @@ function render(){
     (!ar || h.area === ar) &&
     (!tp || (h.type||'hotel') === tp) &&
     (!document.getElementById('favOnly').checked || favs.has(h.name)));
-  if (sort === 'priceAsc') list.sort((a,b)=>priceByStars[a.stars]-priceByStars[b.stars]);
-  if (sort === 'priceDesc') list.sort((a,b)=>priceByStars[b.stars]-priceByStars[a.stars]);
+  if (sort === 'priceAsc') list.sort((a,b)=>(a.price?a.price[0]:priceByStars[a.stars])-(b.price?b.price[0]:priceByStars[b.stars]));
+  if (sort === 'priceDesc') list.sort((a,b)=>(b.price?b.price[0]:priceByStars[b.stars])-(a.price?a.price[0]:priceByStars[a.stars]));
   if (sort === 'starsDesc') list.sort((a,b)=>b.stars-a.stars);
   if (sort === 'distAsc') list.sort((a,b)=>distByArea[a.area]-distByArea[b.area]);
   grid.innerHTML = list.map(h=>`
@@ -317,7 +317,7 @@ function render(){
       <div class="stars">${'★'.repeat(h.stars)}${'☆'.repeat(5-h.stars)}</div>
       <div class="area">📍 ${areaName(h.area)} — Marrakech</div>
       <div class="area">🚶 ~${distByArea[h.area]} ${t().km}</div>
-      <div class="price">${t().from}${priceByStars[h.stars]} ${t().perNight}</div>
+      <div class="price">${h.price ? h.price[0].toLocaleString()+' – '+h.price[1].toLocaleString() : t().from+priceByStars[h.stars]} ${t().perNight}</div>
       <div class="btns">
         <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name + ' Marrakech')}">${t().map}</a>
         <a class="book" target="_blank" rel="noopener" href="https://www.booking.com/searchresults.html?ss=${encodeURIComponent(h.name + ' Marrakech')}">${t().book}</a>
