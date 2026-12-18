@@ -136,7 +136,8 @@ const photos = [
 const realPhotos = {
   "La Mamounia": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Entr%C3%A9e_de_l%27h%C3%B4tel_La_Mamounia.jpg/960px-Entr%C3%A9e_de_l%27h%C3%B4tel_La_Mamounia.jpg",
   "Palais Namaskar": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Palais_namaskar.jpg",
-  "El Fenn": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/%28c%29_Cecile_Treal_-_El_Fenn_9566_2.jpg/960px-%28c%29_Cecile_Treal_-_El_Fenn_9566_2.jpg"
+  "El Fenn": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/%28c%29_Cecile_Treal_-_El_Fenn_9566_2.jpg/960px-%28c%29_Cecile_Treal_-_El_Fenn_9566_2.jpg",
+  "Imperial Plaza Hotel Marrakech": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Hotel_Imperial_Plaza_Marrakesh_01.jpg/960px-Hotel_Imperial_Plaza_Marrakesh_01.jpg"
 };
 function photoFor(name){ if (realPhotos[name]) return realPhotos[name];
   let h=0; for(const c of name) h=(h*31+c.charCodeAt(0))>>>0;
