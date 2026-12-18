@@ -61,7 +61,7 @@
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>ما لقينا حتى فندق بهاد المعايير.</p>
 </div>
-<footer>مشروع يوسف أومالك — النسخة الأولى. الأثمنة والتقييمات تقريبية وتتغير حسب الموسم وتاريخ الحجز. الصور توضيحية.</footer>
+<footer>مشروع يوسف أومالك — النسخة الأولى. الأثمنة والتقييمات تقريبية وتتغير حسب الموسم وتاريخ الحجز. بعض الصور حقيقية من Wikimedia Commons والباقي توضيحي حتى تتوفر صور مرخصة لكل فندق.</footer>
 <script>
 const hotels = [
   {name:"La Mamounia", stars:5, area:"المدينة القديمة"},
@@ -133,7 +133,13 @@ const photos = [
  "photo-1445019980597-93fa8acb246c","photo-1578683010236-d716f9a3f461",
  "photo-1590490360182-c33d57733427","photo-1584132967334-10e028bd69f7"
 ];
-function photoFor(name){ let h=0; for(const c of name) h=(h*31+c.charCodeAt(0))>>>0;
+const realPhotos = {
+  "La Mamounia": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Entr%C3%A9e_de_l%27h%C3%B4tel_La_Mamounia.jpg/960px-Entr%C3%A9e_de_l%27h%C3%B4tel_La_Mamounia.jpg",
+  "Palais Namaskar": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Palais_namaskar.jpg",
+  "El Fenn": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/%28c%29_Cecile_Treal_-_El_Fenn_9566_2.jpg/960px-%28c%29_Cecile_Treal_-_El_Fenn_9566_2.jpg"
+};
+function photoFor(name){ if (realPhotos[name]) return realPhotos[name];
+  let h=0; for(const c of name) h=(h*31+c.charCodeAt(0))>>>0;
   return `https://images.unsplash.com/${photos[h%photos.length]}?w=800&q=80&auto=format&fit=crop`; }
 function ratingFor(h){ let x=0; for(const c of h.name) x=(x*17+c.charCodeAt(0))>>>0;
   const base = {5:9.0,4:8.3,3:7.7}[h.stars];
