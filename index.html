@@ -367,7 +367,7 @@ function render(){
       <div class="price">${h.price ? h.price[0].toLocaleString('en-US')+' – '+h.price[1].toLocaleString('en-US') : t().from+priceByStars[h.stars]} ${t().perNight}</div>
       <div class="btns">
         <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name + ' Marrakech')}">${t().map}</a>
-        <a class="book" target="_blank" rel="noopener" href="https://www.booking.com/searchresults.html?ss=${encodeURIComponent(h.name + ' Marrakech')}">${t().book}</a>
+        <a class="book" target="_blank" rel="noopener" href="https://www.booking.com/searchresults.html?ss=${encodeURIComponent(h.name + ' Marrakech')}&lang=${lang}&sb=1&src=index&group_adults=2&no_rooms=1&group_children=0">${t().book}</a>
         <a target="_blank" rel="noopener" style="background:#25d366" href="https://wa.me/?text=${encodeURIComponent(t().shareMsg+' '+h.name+' ('+h.stars+'★, '+areaName(h.area)+') — '+location.href)}">💬 WhatsApp</a>
       </div>
     </div>`).join('');
@@ -378,4 +378,5 @@ function render(){
 setLang('ar');
 </script>
 </body>
+<!-- hotels-marrakech -->
 </html>
