@@ -317,7 +317,7 @@ function render(){
       <div class="stars">${'★'.repeat(h.stars)}${'☆'.repeat(5-h.stars)}</div>
       <div class="area">📍 ${areaName(h.area)} — Marrakech</div>
       <div class="area">🚶 ~${distByArea[h.area]} ${t().km}</div>
-      <div class="price">${h.price ? h.price[0].toLocaleString()+' – '+h.price[1].toLocaleString() : t().from+priceByStars[h.stars]} ${t().perNight}</div>
+      <div class="price">${h.price ? h.price[0].toLocaleString('en-US')+' – '+h.price[1].toLocaleString('en-US') : t().from+priceByStars[h.stars]} ${t().perNight}</div>
       <div class="btns">
         <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name + ' Marrakech')}">${t().map}</a>
         <a class="book" target="_blank" rel="noopener" href="https://www.booking.com/searchresults.html?ss=${encodeURIComponent(h.name + ' Marrakech')}">${t().book}</a>
