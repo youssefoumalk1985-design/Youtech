@@ -29,6 +29,11 @@
   .area { color: #7a6a5c; font-size: .92rem; }
   .card a { margin-top: auto; display: inline-block; text-align: center; background: #c05621; color: #fff; text-decoration: none; padding: 10px; border-radius: 10px; font-weight: 600; }
   .card a:hover { background: #8a3b12; }
+  .price { font-weight: 700; color: #2f7d32; }
+  .btns { display: flex; gap: 8px; margin-top: auto; }
+  .btns a { flex: 1; margin-top: 0; }
+  .btns a.book { background: #2f7d32; }
+  .btns a.book:hover { background: #1e5621; }
   footer { text-align: center; color: #7a6a5c; padding: 26px; font-size: .88rem; }
   .empty { text-align: center; color: #7a6a5c; padding: 40px; }
 </style>
@@ -48,11 +53,12 @@
     <input id="q" type="search" placeholder="ابحث باسم الفندق...">
     <select id="stars"><option value="">كل النجوم</option><option value="5">5 نجوم</option><option value="4">4 نجوم</option><option value="3">3 نجوم</option></select>
     <select id="area"><option value="">كل المناطق</option></select>
+    <select id="sort"><option value="">الترتيب: الافتراضي</option><option value="priceAsc">الثمن: من الأرخص</option><option value="priceDesc">الثمن: من الأغلى</option><option value="starsDesc">النجوم: من الأعلى</option></select>
   </div>
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>ما لقينا حتى فندق بهاد المعايير.</p>
 </div>
-<footer>مشروع يوسف أومالك — النسخة الأولى. المعلومات تقريبية وقابلة للتحديث.</footer>
+<footer>مشروع يوسف أومالك — النسخة الأولى. الأثمنة تقريبية حسب فئة الفندق وتتغير حسب الموسم وتاريخ الحجز.</footer>
 <script>
 const hotels = [
   {name:"La Mamounia", stars:5, area:"المدينة القديمة"},
@@ -116,24 +122,33 @@ function renderStats(){
     return `<div class="bar-row"><span class="label">${s} نجوم (${n})</span><div class="bar"><i style="width:${n/total*100}%"></i></div></div>`;
   }).join('');
 }
+const priceByStars = {5:1500, 4:700, 3:350};
 function render(){
   const q = document.getElementById('q').value.trim().toLowerCase();
   const st = document.getElementById('stars').value;
   const ar = areaSel.value;
-  const list = hotels.filter(h =>
+  const sort = document.getElementById('sort').value;
+  let list = hotels.filter(h =>
     (!q || h.name.toLowerCase().includes(q)) &&
     (!st || h.stars === +st) &&
     (!ar || h.area === ar));
+  if (sort === 'priceAsc') list.sort((a,b)=>priceByStars[a.stars]-priceByStars[b.stars]);
+  if (sort === 'priceDesc') list.sort((a,b)=>priceByStars[b.stars]-priceByStars[a.stars]);
+  if (sort === 'starsDesc') list.sort((a,b)=>b.stars-a.stars);
   grid.innerHTML = list.map(h=>`
     <div class="card">
       <h3>${h.name}</h3>
       <div class="stars">${'★'.repeat(h.stars)}${'☆'.repeat(5-h.stars)}</div>
       <div class="area">📍 ${h.area} — مراكش</div>
-      <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name + ' Marrakech')}">الموقع في الخريطة</a>
+      <div class="price">ابتداءً من ~${priceByStars[h.stars]} درهم / ليلة</div>
+      <div class="btns">
+        <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name + ' Marrakech')}">الموقع</a>
+        <a class="book" target="_blank" rel="noopener" href="https://www.booking.com/searchresults.html?ss=${encodeURIComponent(h.name + ' Marrakech')}">احجز</a>
+      </div>
     </div>`).join('');
   document.getElementById('empty').hidden = list.length > 0;
 }
-['q','stars','area'].forEach(id=>document.getElementById(id).addEventListener('input', render));
+['q','stars','area','sort'].forEach(id=>document.getElementById(id).addEventListener('input', render));
 renderStats(); render();
 </script>
 </body>
