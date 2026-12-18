@@ -56,12 +56,12 @@
     <input id="q" type="search" placeholder="ابحث باسم الفندق...">
     <select id="stars"><option value="">كل النجوم</option><option value="5">5 نجوم</option><option value="4">4 نجوم</option><option value="3">3 نجوم</option></select>
     <select id="area"><option value="">كل المناطق</option></select>
-    <select id="sort"><option value="">الترتيب: الافتراضي</option><option value="priceAsc">الثمن: من الأرخص</option><option value="priceDesc">الثمن: من الأغلى</option><option value="starsDesc">النجوم: من الأعلى</option></select>
+    <select id="sort"><option value="">الترتيب: الافتراضي</option><option value="priceAsc">الثمن: من الأرخص</option><option value="priceDesc">الثمن: من الأغلى</option><option value="starsDesc">النجوم: من الأعلى</option><option value="distAsc">الأقرب لجامع الفنا</option></select>
   </div>
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>ما لقينا حتى فندق بهاد المعايير.</p>
 </div>
-<footer>مشروع يوسف أومالك — النسخة الأولى. الأثمنة والتقييمات تقريبية وتتغير حسب الموسم وتاريخ الحجز. بعض الصور حقيقية من Wikimedia Commons والباقي توضيحي حتى تتوفر صور مرخصة لكل فندق.</footer>
+<footer>مشروع يوسف أومالك — النسخة الأولى. الأثمنة والتقييمات تقريبية وتتغير حسب الموسم وتاريخ الحجز. بعض الصور حقيقية من Wikimedia Commons والباقي توضيحي حتى تتوفر صور مرخصة لكل فندق. المسافات تقريبية حسب المنطقة.</footer>
 <script>
 const hotels = [
   {name:"La Mamounia", stars:5, area:"المدينة القديمة"},
@@ -126,6 +126,7 @@ function renderStats(){
   }).join('');
 }
 const priceByStars = {5:1500, 4:700, 3:350};
+const distByArea = {"المدينة القديمة":0.5,"الحي الشتوي":2,"جيليز":3,"أكدال":5,"النخيل":8,"طريق ورزازات":8,"طريق فاس":10,"طريق أوريكا":12,"طريق أمزميز":12};
 const photos = [
  "photo-1566073771259-6a8506099945","photo-1582719508461-905c673771fd",
  "photo-1571896349842-33c89424de2d","photo-1520250497591-112f2f40a3f4",
@@ -157,6 +158,7 @@ function render(){
   if (sort === 'priceAsc') list.sort((a,b)=>priceByStars[a.stars]-priceByStars[b.stars]);
   if (sort === 'priceDesc') list.sort((a,b)=>priceByStars[b.stars]-priceByStars[a.stars]);
   if (sort === 'starsDesc') list.sort((a,b)=>b.stars-a.stars);
+  if (sort === 'distAsc') list.sort((a,b)=>distByArea[a.area]-distByArea[b.area]);
   grid.innerHTML = list.map(h=>`
     <div class="card">
       <img loading="lazy" src="${photoFor(h.name)}" alt="${h.name}">
@@ -164,6 +166,7 @@ function render(){
       <div><span class="rating">${ratingFor(h)} <small>/ 10 تقييم الزوار</small></span></div>
       <div class="stars">${'★'.repeat(h.stars)}${'☆'.repeat(5-h.stars)}</div>
       <div class="area">📍 ${h.area} — مراكش</div>
+      <div class="area">🚶 ~${distByArea[h.area]} كم على ساحة جامع الفنا</div>
       <div class="price">ابتداءً من ~${priceByStars[h.stars]} درهم / ليلة</div>
       <div class="btns">
         <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name + ' Marrakech')}">الموقع</a>
