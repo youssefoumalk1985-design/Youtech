@@ -263,17 +263,21 @@
     .card-media{height:230px}
   }
   @media(prefers-reduced-motion:reduce){.card-media img{transition:none}.card:hover .card-media img{transform:none}}
+  .lang-switch{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:14px;position:relative;z-index:5}
+  .lang-switch button{min-height:44px;padding:8px 16px;border:2px solid rgba(255,255,255,.65);border-radius:999px;cursor:pointer;font-weight:800;background:rgba(255,253,248,.94);color:#7c2d12;box-shadow:0 5px 16px rgba(0,0,0,.22);touch-action:manipulation}
+  .lang-switch button.active{background:#f6c453;border-color:#fff7cc;color:#431407}
+  .lang-switch button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
 </head>
-<body data-design-refresh="dev-design-v1">
+<body data-design-refresh="dev-design-v2-lang-fix">
 <div class="atlas-page" aria-hidden="true"><div class="atlas-sun"></div><div class="atlas-yaz">ⵣ</div><div class="atlas-cloud c1"></div><div class="atlas-cloud c2"></div><div class="atlas-layer atlas-back"><svg viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 320 L0 210 L150 105 L260 185 L410 55 L545 175 L690 80 L825 190 L975 45 L1115 175 L1250 95 L1440 205 L1440 320 Z" fill="#c05621"/><path d="M382 82 L410 55 L438 82 L422 94 L410 86 L398 96 Z" fill="#ffffff" fill-opacity=".8"/><path d="M947 72 L975 45 L1003 72 L987 84 L975 76 L963 86 Z" fill="#ffffff" fill-opacity=".8"/></svg></div><div class="atlas-layer atlas-mid"><svg viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 320 L0 245 L180 130 L320 225 L500 90 L650 220 L815 115 L970 235 L1140 100 L1290 215 L1440 140 L1440 320 Z" fill="#9a3412"/><path d="M470 118 L500 90 L530 118 L514 130 L500 121 L486 132 Z" fill="#ffffff" fill-opacity=".8"/><path d="M1110 128 L1140 100 L1170 128 L1154 140 L1140 131 L1126 142 Z" fill="#ffffff" fill-opacity=".8"/></svg></div><div class="atlas-layer atlas-front"><svg viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 320 L0 275 L210 175 L390 265 L590 155 L780 270 L985 165 L1180 270 L1330 195 L1440 250 L1440 320 Z" fill="#7c2d12"/><path d="M558 184 L590 155 L622 184 L605 196 L590 186 L575 198 Z" fill="#ffffff" fill-opacity=".8"/><path d="M953 194 L985 165 L1017 194 L1000 206 L985 196 L970 208 Z" fill="#ffffff" fill-opacity=".8"/></svg></div></div>
 <header>
   <div class="atlas-animated" aria-hidden="true"><div class="atlas-sun"></div><div class="atlas-yaz">ⵣ</div><div class="atlas-cloud c1"></div><div class="atlas-cloud c2"></div><div class="atlas-layer atlas-back"><svg viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 320 L0 210 L150 105 L260 185 L410 55 L545 175 L690 80 L825 190 L975 45 L1115 175 L1250 95 L1440 205 L1440 320 Z" fill="#7c4a2d"/><path d="M382 82 L410 55 L438 82 L422 94 L410 86 L398 96 Z" fill="#ffffff" fill-opacity="0.75"/><path d="M947 72 L975 45 L1003 72 L987 84 L975 76 L963 86 Z" fill="#ffffff" fill-opacity="0.75"/><path d="M122 130 L150 105 L178 130 L164 140 L150 132 L137 142 Z" fill="#ffffff" fill-opacity="0.75"/></svg></div><div class="atlas-layer atlas-mid"><svg viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 320 L0 245 L180 130 L320 225 L500 90 L650 220 L815 115 L970 235 L1140 100 L1290 215 L1440 140 L1440 320 Z" fill="#5b2d16"/><path d="M470 118 L500 90 L530 118 L514 130 L500 121 L486 132 Z" fill="#ffffff" fill-opacity="0.9"/><path d="M1110 128 L1140 100 L1170 128 L1154 140 L1140 131 L1126 142 Z" fill="#ffffff" fill-opacity="0.9"/><path d="M150 157 L180 130 L210 157 L195 168 L180 159 L166 170 Z" fill="#ffffff" fill-opacity="0.9"/></svg></div><div class="atlas-layer atlas-front"><svg viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 320 L0 275 L210 175 L390 265 L590 155 L780 270 L985 165 L1180 270 L1330 195 L1440 250 L1440 320 Z" fill="#2f1609"/><path d="M558 184 L590 155 L622 184 L605 196 L590 186 L575 198 Z" fill="#ffffff" fill-opacity="0.95"/><path d="M953 194 L985 165 L1017 194 L1000 206 L985 196 L970 208 Z" fill="#ffffff" fill-opacity="0.95"/></svg></div></div>
-  <div style="margin-bottom:14px">
-    <button onclick="setLang('ar')" style="padding:6px 14px;border:none;border-radius:20px;cursor:pointer;font-weight:700">العربية</button>
-    <button onclick="setLang('fr')" style="padding:6px 14px;border:none;border-radius:20px;cursor:pointer;font-weight:700">Français</button>
-    <button onclick="setLang('en')" style="padding:6px 14px;border:none;border-radius:20px;cursor:pointer;font-weight:700">English</button>
-    <button id="darkToggle" onclick="toggleDark()">🌙 الوضع الليلي</button>
+  <div class="lang-switch" role="group" aria-label="Language / Langue / اللغة">
+    <button type="button" data-lang="ar" onclick="setLang('ar')" aria-pressed="true">العربية</button>
+    <button type="button" data-lang="fr" onclick="setLang('fr')" aria-pressed="false">Français</button>
+    <button type="button" data-lang="en" onclick="setLang('en')" aria-pressed="false">English</button>
+    <button type="button" id="darkToggle" onclick="toggleDark()">🌙 الوضع الليلي</button>
   </div>
   <h1 id="title">فنادق مراكش</h1>
   <div class="hero-kicker" id="heroKicker">🇲🇦 الكتبية · الأطلس · المدينة الحمراء</div>
@@ -341,7 +345,7 @@
   <h2 id="contactTitle">تواصل معنا</h2>
   <p id="contactText"></p>
 </section></div>
-<footer><b>Youssef Oumalk</b> © 2026 — فنادق مراكش. مشروع من إعداد وتطوير يوسف أومالك، مراكش، المغرب 🇲🇦<br> الأثمنة والتقييمات تقريبية وتتغير حسب الموسم وتاريخ الحجز. صورة الخلفية: الكتبية وجبال الأطلس، Paul Macallan عبر Unsplash. شريط الزليج: Aemazy عبر Wikimedia Commons. بعض الصور حقيقية من Wikimedia Commons والباقي توضيحي حتى تتوفر صور مرخصة لكل فندق. المسافات تقريبية حسب المنطقة.</footer>
+<footer id="siteFooter"><b>Youssef Oumalk</b> © 2026 — فنادق مراكش. مشروع من إعداد وتطوير يوسف أومالك، مراكش، المغرب 🇲🇦<br> الأثمنة والتقييمات تقريبية وتتغير حسب الموسم وتاريخ الحجز. صورة الخلفية: الكتبية وجبال الأطلس، Paul Macallan عبر Unsplash. شريط الزليج: Aemazy عبر Wikimedia Commons. بعض الصور حقيقية من Wikimedia Commons والباقي توضيحي حتى تتوفر صور مرخصة لكل فندق. المسافات تقريبية حسب المنطقة.</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 const hotels = [
@@ -453,24 +457,31 @@ Object.assign(T.en,{calcTitle:'🧮 Stay cost calculator',calcNote:'Pick the num
 Object.assign(T.ar,{heroKicker:'🇲🇦 الكتبية · الأطلس · المدينة الحمراء',heroSearch:'ابحث',heroCount:'85 مكاناً',heroTypes:'فنادق · رياضات · فيلات · إقامات',results:n=>n+' مكاناً',reset:'إعادة تعيين الفلاتر'});
 Object.assign(T.fr,{heroKicker:'🇲🇦 Koutoubia · Atlas · Ville rouge',heroSearch:'Rechercher',heroCount:'85 lieux',heroTypes:'Hôtels · Riads · Villas · Résidences',results:n=>n+' lieu(x)',reset:'Réinitialiser les filtres'});
 Object.assign(T.en,{heroKicker:'🇲🇦 Koutoubia · Atlas · Red City',heroSearch:'Search',heroCount:'85 places',heroTypes:'Hotels · Riads · Villas · Residences',results:n=>n+' place(s)',reset:'Reset filters'});
+Object.assign(T.ar,{docTitle:'فنادق مراكش | رياضات وفيلات وإقامات — أثمنة ومواقع وحجز',footer:'<b>Youssef Oumalk</b> © 2026 — فنادق مراكش. مشروع من إعداد وتطوير يوسف أومالك، مراكش، المغرب 🇲🇦<br>الأثمنة والتقييمات تقريبية وتتغير حسب الموسم وتاريخ الحجز. صورة الخلفية: الكتبية وجبال الأطلس، Paul Macallan عبر Unsplash. شريط الزليج: Aemazy عبر Wikimedia Commons. بعض الصور حقيقية من Wikimedia Commons والباقي توضيحي حتى تتوفر صور مرخصة لكل فندق. المسافات تقريبية حسب المنطقة.'});
+Object.assign(T.fr,{docTitle:'Hôtels de Marrakech | Riads, villas et résidences — prix, lieux et réservation',footer:'<b>Youssef Oumalk</b> © 2026 — Hôtels de Marrakech. Projet créé et développé par Youssef Oumalk, Marrakech, Maroc 🇲🇦<br>Les prix et notes sont indicatifs et varient selon la saison et les dates. Photo de fond : Koutoubia et Atlas, Paul Macallan via Unsplash. Bande de zellige : Aemazy via Wikimedia Commons. Certaines photos sont réelles (Wikimedia Commons), les autres illustratives. Distances approximatives par quartier.'});
+Object.assign(T.en,{docTitle:'Marrakech Hotels | Riads, villas and residences — prices, places and booking',footer:'<b>Youssef Oumalk</b> © 2026 — Marrakech Hotels. Created and developed by Youssef Oumalk, Marrakech, Morocco 🇲🇦<br>Prices and ratings are indicative and vary by season and dates. Background photo: Koutoubia and the Atlas, Paul Macallan via Unsplash. Zellige strip: Aemazy via Wikimedia Commons. Some photos are real (Wikimedia Commons), others illustrative. Distances are approximate by area.'});
 const areaT = {
  'المدينة القديمة':{fr:'Médina',en:'Medina'},'الحي الشتوي':{fr:'Hivernage',en:'Hivernage'},
  'جيليز':{fr:'Guéliz',en:'Gueliz'},'أكدال':{fr:'Agdal',en:'Agdal'},'النخيل':{fr:'Palmeraie',en:'Palmeraie'},
  'طريق أوريكا':{fr:"Route de l'Ourika",en:'Ourika Road'},'طريق أمزميز':{fr:"Route d'Amizmiz",en:'Amizmiz Road'},
  'طريق ورزازات':{fr:'Route de Ouarzazate',en:'Ouarzazate Road'},'طريق فاس':{fr:'Route de Fès',en:'Fes Road'}
 };
-let lang = 'ar';
-let favs = new Set(JSON.parse(localStorage.getItem('youtechFavs')||'[]'));
-function applyTheme(){ const dark=localStorage.getItem('youtechTheme')==='dark';
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const urlLang=new URLSearchParams(location.search).get('lang');
+let lang = ['ar','fr','en'].includes(urlLang) ? urlLang : (['ar','fr','en'].includes(store.get('youtechLang')) ? store.get('youtechLang') : 'ar');
+let favs; try{ favs=new Set(JSON.parse(store.get('youtechFavs')||'[]')); }catch(e){ favs=new Set(); }
+function applyTheme(){ const dark=store.get('youtechTheme')==='dark';
   document.body.classList.toggle('dark',dark);
   const b=document.getElementById('darkToggle'); if(b) b.textContent=dark?t().light:t().dark; }
 function toggleDark(){ const dark=!document.body.classList.contains('dark');
-  localStorage.setItem('youtechTheme',dark?'dark':'light'); applyTheme(); }
+  store.set('youtechTheme',dark?'dark':'light'); applyTheme(); }
 function toggleFav(name){ favs.has(name) ? favs.delete(name) : favs.add(name);
-  localStorage.setItem('youtechFavs', JSON.stringify([...favs])); render(); }
+  store.set('youtechFavs', JSON.stringify([...favs])); render(); }
 function t(){ return T[lang]; }
 function areaName(a){ return lang==='ar' ? a : (areaT[a]||{})[lang] || a; }
-function setLang(l){ lang=l; document.documentElement.lang=l; document.documentElement.dir=t().dir;
+function setLang(l){ if(!T[l]) l='ar'; lang=l; store.set('youtechLang',l); document.documentElement.lang=l; document.documentElement.dir=t().dir; document.title=t().docTitle;
+  document.querySelectorAll('[data-lang]').forEach(b=>{const on=b.dataset.lang===l;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false');});
+  document.getElementById('siteFooter').innerHTML=t().footer;
   document.getElementById('title').textContent=t().title;
   document.getElementById('subtitle').textContent=t().subtitle;
   document.getElementById('distTitle').textContent=t().dist;
@@ -744,7 +755,7 @@ document.getElementById('heroSearchForm').addEventListener('submit',e=>{e.preven
 document.getElementById('resetFilters').addEventListener('click',()=>{['q','heroQ'].forEach(id=>document.getElementById(id).value='');['type','stars','area','service','sort'].forEach(id=>document.getElementById(id).value='');document.getElementById('favOnly').checked=false;render();});
 ['q','type','stars','area','service','sort','favOnly','nights'].forEach(id=>document.getElementById(id).addEventListener('input', render));
 applyTheme();
-setLang('ar');
+setLang(lang);
 </script>
 </body>
 <!-- hotels-marrakech -->
