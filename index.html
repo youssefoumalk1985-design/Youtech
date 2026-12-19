@@ -118,6 +118,15 @@
   body.dark .leaflet-popup-content-wrapper, body.dark .leaflet-popup-tip { background:#2b2118; color:#f3e9dc; }
 
   .badge-value{display:inline-block;background:linear-gradient(135deg,#f6c453,#d97706);color:#431407;font-weight:800;border-radius:999px;padding:3px 12px;font-size:.82rem;box-shadow:0 2px 8px rgba(217,119,6,.4)}
+  .author-badge{margin-top:14px;display:inline-flex;align-items:center;gap:11px;max-width:92vw;background:linear-gradient(135deg,rgba(67,20,7,.42),rgba(0,0,0,.30));border:1px solid rgba(246,196,83,.75);border-radius:999px;padding:7px 20px 7px 9px;box-shadow:0 8px 22px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.22);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .3s ease,box-shadow .3s ease}
+  .author-badge:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.34),0 0 0 1px rgba(246,196,83,.35)}
+  .author-badge .yo{flex:0 0 auto;background:radial-gradient(circle at 32% 28%,#ffe9a8,#f6c453 45%,#d97706);color:#431407;font-weight:900;border-radius:50%;width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;font-size:1rem;letter-spacing:.5px;border:2px solid rgba(255,243,199,.9);box-shadow:0 4px 12px rgba(217,119,6,.55)}
+  .author-badge .who{text-align:start;line-height:1.3}
+  .author-badge .by{display:block;opacity:.88;font-size:.74rem;letter-spacing:.3px}
+  .author-badge .name{font-size:1.02rem;letter-spacing:.4px}
+  .author-badge .role{opacity:.94;font-size:.86rem}
+  @media (max-width:520px){.author-badge{padding:6px 14px 6px 7px;gap:9px}.author-badge .yo{width:36px;height:36px;font-size:.9rem}.author-badge .name{font-size:.95rem}.author-badge .role{display:block;font-size:.8rem}}
+  @media (prefers-reduced-motion: reduce){.author-badge{transition:none}.author-badge:hover{transform:none}}
   .cmp-btn{background:#fff;border:2px solid #0f766e;color:#0f766e;border-radius:10px;padding:9px;font-weight:700;cursor:pointer;width:100%}
   .cmp-btn.on{background:#0f766e;color:#fff}
   .total{color:#0f766e;font-weight:700;font-size:.92rem}
@@ -203,9 +212,9 @@
   </div></div>
   <h1 id="title">🏨 فنادق مراكش</h1>
   <p id="subtitle">إحصائيات ومواقع أهم فنادق المدينة الحمراء — ابحث، صفِّ، وامشِ للفندق</p>
-  <div style="margin-top:14px;display:inline-flex;align-items:center;gap:10px;background:rgba(0,0,0,.28);border:1px solid rgba(246,196,83,.65);border-radius:999px;padding:6px 18px 6px 8px">
-    <span style="background:linear-gradient(135deg,#f6c453,#d97706);color:#431407;font-weight:800;border-radius:50%;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;font-size:.95rem">YO</span>
-    <span style="text-align:start;line-height:1.25"><small id="byLabel" style="opacity:.85;font-size:.75rem">من إعداد وتطوير</small><br><b style="letter-spacing:.4px">Youssef Oumalk</b> <small id="roleLabel" style="opacity:.9">· مطور ويب — مراكش، المغرب 🇲🇦</small></span>
+  <div class="author-badge" aria-label="Youssef Oumalk">
+    <span class="yo" aria-hidden="true">YO</span>
+    <span class="who"><small class="by" id="byLabel">من إعداد وتطوير</small><b class="name">Youssef Oumalk</b> <small class="role" id="roleLabel">· مطور ويب — مراكش، المغرب 🇲🇦</small></span>
   </div>
   <div class="actions"><a id="contactBtn" target="_blank" rel="noopener" href="https://wa.me/212669731146?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D9%8A%D9%88%D8%B3%D9%81%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%20%D9%81%D9%86%D8%A7%D8%AF%D9%82%20%D9%85%D8%B1%D8%A7%D9%83%D8%B4">📱 تواصل معايا في واتساب</a><a id="fbBtn" target="_blank" rel="noopener" href="https://www.facebook.com/share/1JDUCKpXop/">📘 فيسبوك ديالي</a><a id="supportBtn" target="_blank" rel="noopener" href="https://ko-fi.com/hotelsmarrakech"><span class="heart3d">❤️</span><span id="supportLabel">ادعم المشروع</span></a><a id="shareSite" target="_blank" rel="noopener">💬 شارك الموقع في واتساب</a></div>
 </header>
