@@ -267,9 +267,56 @@
   .lang-switch button{min-height:44px;padding:8px 16px;border:2px solid rgba(255,255,255,.65);border-radius:999px;cursor:pointer;font-weight:800;background:rgba(255,253,248,.94);color:#7c2d12;box-shadow:0 5px 16px rgba(0,0,0,.22);touch-action:manipulation}
   .lang-switch button.active{background:#f6c453;border-color:#fff7cc;color:#431407}
   .lang-switch button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+  /* Impeccable polish v1: hierarchy, focus, contrast, touch, motion */
+  :root{--ink:#2b2118;--muted:#66513d;--brand:#9a3412;--brand-strong:#7c2d12;--gold:#f6c453;--focus:#0f766e}
+  html{scroll-behavior:smooth;scroll-padding-top:96px}
+  ::selection{background:var(--gold);color:#431407}
+  .skip-link{position:fixed;inset-block-start:-64px;inset-inline-start:16px;z-index:200;background:#fff;color:var(--brand-strong);font-weight:900;padding:12px 18px;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.28);transition:inset-block-start .2s ease}
+  .skip-link:focus-visible{inset-block-start:14px;outline:3px solid var(--focus);outline-offset:2px}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  header .lang-switch{order:0} header .hero-kicker{order:1} header #title{order:2} header #subtitle{order:3}
+  header .hero-search{order:4} header .hero-meta{order:5} header .author-badge{order:6} header .actions{order:7}
+  .hero-kicker{margin-bottom:12px;letter-spacing:.02em}
+  header h1{text-wrap:balance} header #subtitle{text-wrap:pretty}
+  .hero-search:focus-within{box-shadow:0 22px 50px rgba(0,0,0,.34),0 0 0 3px var(--focus)}
+  .hero-search input:focus-visible{outline:none}
+  .actions a{min-height:46px}
+  .panel h2{font-size:1.28rem;line-height:1.35;color:var(--brand-strong)}
+  body.dark .panel h2{color:#f0b27a}
+  .stat b,.price,.total,.media-badge{font-variant-numeric:tabular-nums}
+  .area,.services,.results-line{color:var(--muted)}
+  body.dark .area,body.dark .services,body.dark .results-line{color:#d8c3aa}
+  .card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(124,45,18,.22)}
+  .card:hover .card-media img{transform:scale(1.03)}
+  .card-media{aspect-ratio:16/10;height:auto;min-height:200px}
+  .fav-btn{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+  .fav-btn[aria-pressed="true"]{background:#ffe4e6}
+  .btns a{min-height:48px}
+  .empty{border:2px dashed #d8bd96;border-radius:16px;background:rgba(255,253,248,.82);font-weight:700}
+  body.dark .empty{background:rgba(38,29,22,.9);border-color:#5a4632}
+  .faq summary{min-height:44px;display:flex;align-items:center;border-radius:8px}
+  .filters{scroll-padding-inline:12px}
+  @media(max-width:760px){
+    html{scroll-padding-top:84px}
+    header{min-height:auto;padding:34px 16px 52px}
+    .actions a{flex:1 1 46%}
+    .filters{mask-image:linear-gradient(to left,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+    [dir="ltr"] .filters{mask-image:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+    .card-media{min-height:210px}
+    .results-line{flex-wrap:wrap}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .card,.card-media img,.actions a,.skip-link{transition:none!important}
+    .card:hover,.actions a:hover{transform:none}
+    .card:hover .card-media img{transform:none}
+  }
+  @media print{.actions,.filters,.results-line,.lang-switch,.hero-search{display:none!important}header{min-height:auto}}
 </style>
 </head>
-<body data-design-refresh="dev-design-v2-lang-fix">
+<body data-design-refresh="impeccable-polish-v1">
+<a class="skip-link" id="skipLink" href="#grid">تخطي إلى النتائج</a>
 <div class="atlas-page" aria-hidden="true"><div class="atlas-sun"></div><div class="atlas-yaz">ⵣ</div><div class="atlas-cloud c1"></div><div class="atlas-cloud c2"></div><div class="atlas-layer atlas-back"><svg viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 320 L0 210 L150 105 L260 185 L410 55 L545 175 L690 80 L825 190 L975 45 L1115 175 L1250 95 L1440 205 L1440 320 Z" fill="#c05621"/><path d="M382 82 L410 55 L438 82 L422 94 L410 86 L398 96 Z" fill="#ffffff" fill-opacity=".8"/><path d="M947 72 L975 45 L1003 72 L987 84 L975 76 L963 86 Z" fill="#ffffff" fill-opacity=".8"/></svg></div><div class="atlas-layer atlas-mid"><svg viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 320 L0 245 L180 130 L320 225 L500 90 L650 220 L815 115 L970 235 L1140 100 L1290 215 L1440 140 L1440 320 Z" fill="#9a3412"/><path d="M470 118 L500 90 L530 118 L514 130 L500 121 L486 132 Z" fill="#ffffff" fill-opacity=".8"/><path d="M1110 128 L1140 100 L1170 128 L1154 140 L1140 131 L1126 142 Z" fill="#ffffff" fill-opacity=".8"/></svg></div><div class="atlas-layer atlas-front"><svg viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 320 L0 275 L210 175 L390 265 L590 155 L780 270 L985 165 L1180 270 L1330 195 L1440 250 L1440 320 Z" fill="#7c2d12"/><path d="M558 184 L590 155 L622 184 L605 196 L590 186 L575 198 Z" fill="#ffffff" fill-opacity=".8"/><path d="M953 194 L985 165 L1017 194 L1000 206 L985 196 L970 208 Z" fill="#ffffff" fill-opacity=".8"/></svg></div></div>
 <header>
   <div class="atlas-animated" aria-hidden="true"><div class="atlas-sun"></div><div class="atlas-yaz">ⵣ</div><div class="atlas-cloud c1"></div><div class="atlas-cloud c2"></div><div class="atlas-layer atlas-back"><svg viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 320 L0 210 L150 105 L260 185 L410 55 L545 175 L690 80 L825 190 L975 45 L1115 175 L1250 95 L1440 205 L1440 320 Z" fill="#7c4a2d"/><path d="M382 82 L410 55 L438 82 L422 94 L410 86 L398 96 Z" fill="#ffffff" fill-opacity="0.75"/><path d="M947 72 L975 45 L1003 72 L987 84 L975 76 L963 86 Z" fill="#ffffff" fill-opacity="0.75"/><path d="M122 130 L150 105 L178 130 L164 140 L150 132 L137 142 Z" fill="#ffffff" fill-opacity="0.75"/></svg></div><div class="atlas-layer atlas-mid"><svg viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 320 L0 245 L180 130 L320 225 L500 90 L650 220 L815 115 L970 235 L1140 100 L1290 215 L1440 140 L1440 320 Z" fill="#5b2d16"/><path d="M470 118 L500 90 L530 118 L514 130 L500 121 L486 132 Z" fill="#ffffff" fill-opacity="0.9"/><path d="M1110 128 L1140 100 L1170 128 L1154 140 L1140 131 L1126 142 Z" fill="#ffffff" fill-opacity="0.9"/><path d="M150 157 L180 130 L210 157 L195 168 L180 159 L166 170 Z" fill="#ffffff" fill-opacity="0.9"/></svg></div><div class="atlas-layer atlas-front"><svg viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 320 L0 275 L210 175 L390 265 L590 155 L780 270 L985 165 L1180 270 L1330 195 L1440 250 L1440 320 Z" fill="#2f1609"/><path d="M558 184 L590 155 L622 184 L605 196 L590 186 L575 198 Z" fill="#ffffff" fill-opacity="0.95"/><path d="M953 194 L985 165 L1017 194 L1000 206 L985 196 L970 208 Z" fill="#ffffff" fill-opacity="0.95"/></svg></div></div>
@@ -454,9 +501,9 @@ Object.assign(T.fr,{calcTitle:'🧮 Calculateur de coût de séjour',calcNote:'C
 Object.assign(T.en,{calcTitle:'🧮 Stay cost calculator',calcNote:'Pick the number of nights and the indicative total appears on every card and in the comparison table.',nights:'Number of nights',calcHint:'night(s)',totalFor:n=>'Total for '+n+' night(s)',compareTitle:'⚖️ Compare places',compareNote:'Tap “Compare” on any card to pick up to 3 places and compare them side by side.',compare:'⚖️ Compare',compared:'✅ In comparison',compareEmpty:'No place selected yet. Pick up to 3 places from the cards.',feature:'Feature',price:'Price / night',ratingL:'Rating',starsL:'Stars',areaL:'Area',distL:'Distance from Jemaa el-Fna',typeL:'Type',servicesL:'Services',totalL:'Total',bestValue:'🏆 Best value',faqTitle:'❓ Frequently asked questions',faq:[['What are the best areas to stay in Marrakech?','Medina for riads near Jemaa el-Fnaa, Hivernage and Gueliz for modern hotels, Palmeraie for resorts and villas, Agdal for a quieter stay.'],['How much does a hotel night cost in Marrakech?','Indicative prices in this guide start around 350 MAD per night for budget hotels and exceed 20,000 MAD for palace hotels, varying by season and dates.'],['Are the prices shown final?','No, prices, ratings and distances are indicative for comparison; the final price is shown on the booking site.'],['How do I book from this guide?','Tap the Book button on a place card to open its booking page or official site and complete the reservation.'],['What is the difference between a riad and a hotel?','A riad is a traditional Medina house around a courtyard, smaller and more intimate; a hotel is larger with broader services.'],['Is the guide free?','Yes, free and open source. Booking links may be affiliate links at no extra cost to you.']]});
 
 
-Object.assign(T.ar,{heroKicker:'🇲🇦 الكتبية · الأطلس · المدينة الحمراء',heroSearch:'ابحث',heroCount:'85 مكاناً',heroTypes:'فنادق · رياضات · فيلات · إقامات',results:n=>n+' مكاناً',reset:'إعادة تعيين الفلاتر'});
-Object.assign(T.fr,{heroKicker:'🇲🇦 Koutoubia · Atlas · Ville rouge',heroSearch:'Rechercher',heroCount:'85 lieux',heroTypes:'Hôtels · Riads · Villas · Résidences',results:n=>n+' lieu(x)',reset:'Réinitialiser les filtres'});
-Object.assign(T.en,{heroKicker:'🇲🇦 Koutoubia · Atlas · Red City',heroSearch:'Search',heroCount:'85 places',heroTypes:'Hotels · Riads · Villas · Residences',results:n=>n+' place(s)',reset:'Reset filters'});
+Object.assign(T.ar,{skip:'تخطي إلى النتائج',heroKicker:'🇲🇦 الكتبية · الأطلس · المدينة الحمراء',heroSearch:'ابحث',heroCount:'85 مكاناً',heroTypes:'فنادق · رياضات · فيلات · إقامات',results:n=>n+' مكاناً',reset:'إعادة تعيين الفلاتر'});
+Object.assign(T.fr,{skip:'Aller aux résultats',heroKicker:'🇲🇦 Koutoubia · Atlas · Ville rouge',heroSearch:'Rechercher',heroCount:'85 lieux',heroTypes:'Hôtels · Riads · Villas · Résidences',results:n=>n+' lieu(x)',reset:'Réinitialiser les filtres'});
+Object.assign(T.en,{skip:'Skip to results',heroKicker:'🇲🇦 Koutoubia · Atlas · Red City',heroSearch:'Search',heroCount:'85 places',heroTypes:'Hotels · Riads · Villas · Residences',results:n=>n+' place(s)',reset:'Reset filters'});
 Object.assign(T.ar,{docTitle:'فنادق مراكش | رياضات وفيلات وإقامات — أثمنة ومواقع وحجز',footer:'<b>Youssef Oumalk</b> © 2026 — فنادق مراكش. مشروع من إعداد وتطوير يوسف أومالك، مراكش، المغرب 🇲🇦<br>الأثمنة والتقييمات تقريبية وتتغير حسب الموسم وتاريخ الحجز. صورة الخلفية: الكتبية وجبال الأطلس، Paul Macallan عبر Unsplash. شريط الزليج: Aemazy عبر Wikimedia Commons. بعض الصور حقيقية من Wikimedia Commons والباقي توضيحي حتى تتوفر صور مرخصة لكل فندق. المسافات تقريبية حسب المنطقة.'});
 Object.assign(T.fr,{docTitle:'Hôtels de Marrakech | Riads, villas et résidences — prix, lieux et réservation',footer:'<b>Youssef Oumalk</b> © 2026 — Hôtels de Marrakech. Projet créé et développé par Youssef Oumalk, Marrakech, Maroc 🇲🇦<br>Les prix et notes sont indicatifs et varient selon la saison et les dates. Photo de fond : Koutoubia et Atlas, Paul Macallan via Unsplash. Bande de zellige : Aemazy via Wikimedia Commons. Certaines photos sont réelles (Wikimedia Commons), les autres illustratives. Distances approximatives par quartier.'});
 Object.assign(T.en,{docTitle:'Marrakech Hotels | Riads, villas and residences — prices, places and booking',footer:'<b>Youssef Oumalk</b> © 2026 — Marrakech Hotels. Created and developed by Youssef Oumalk, Marrakech, Morocco 🇲🇦<br>Prices and ratings are indicative and vary by season and dates. Background photo: Koutoubia and the Atlas, Paul Macallan via Unsplash. Zellige strip: Aemazy via Wikimedia Commons. Some photos are real (Wikimedia Commons), others illustrative. Distances are approximate by area.'});
@@ -492,7 +539,11 @@ function setLang(l){ if(!T[l]) l='ar'; lang=l; store.set('youtechLang',l); docum
   document.getElementById('byLabel').textContent=t().by;
   document.getElementById('roleLabel').textContent='· '+t().role;
   sh.href='https://wa.me/?text='+encodeURIComponent(t().shareSiteMsg+' '+location.href);
-  document.getElementById('q').placeholder=t().search; document.getElementById('heroQ').placeholder=t().search; document.getElementById('heroKicker').textContent=t().heroKicker; document.getElementById('heroSearchBtn').textContent=t().heroSearch; document.getElementById('heroCount').textContent=t().heroCount; document.getElementById('heroTypes').textContent=t().heroTypes; document.getElementById('resetFilters').textContent=t().reset;
+  document.getElementById('q').placeholder=t().search; document.getElementById('heroQ').placeholder=t().search; document.getElementById('heroKicker').textContent=t().heroKicker; document.getElementById('heroSearchBtn').textContent=t().heroSearch; document.getElementById('heroCount').textContent=t().heroCount; document.getElementById('heroTypes').textContent=t().heroTypes; document.getElementById('resetFilters').textContent=t().reset; document.getElementById('skipLink').textContent=t().skip;
+  document.getElementById('q').setAttribute('aria-label',t().search); document.getElementById('heroQ').setAttribute('aria-label',t().search);
+  document.getElementById('type').setAttribute('aria-label',t().allTypes); document.getElementById('stars').setAttribute('aria-label',t().allStars);
+  areaSel.setAttribute('aria-label',t().allAreas); document.getElementById('service').setAttribute('aria-label',t().allServices);
+  document.getElementById('sort').setAttribute('aria-label',t().sortDef); document.getElementById('nights').setAttribute('aria-label',t().nights);
   const ty=document.getElementById('type');
   ty.options[0].text=t().allTypes; ty.options[1].text=t().hotel; ty.options[2].text=t().riad; ty.options[3].text=t().villa; ty.options[4].text=t().residence;
   const st=document.getElementById('stars');
@@ -724,8 +775,8 @@ function render(){
   grid.innerHTML = list.map(h=>`
     <article class="card">
       <div class="card-media">
-        <img loading="lazy" src="${photoFor(h)}" alt="${esc(h.name)}">
-        <div class="media-badges"><span class="media-badge">${ratingFor(h)} / 10</span><button class="fav-btn" onclick="toggleFav('${h.name.replace(/'/g,"\\'")}')" title="${favs.has(h.name)?t().favRemove:t().favAdd}" aria-label="${favs.has(h.name)?t().favRemove:t().favAdd}">${favs.has(h.name)?'❤️':'🤍'}</button></div>
+        <img loading="lazy" decoding="async" width="800" height="500" src="${photoFor(h)}" alt="${esc(h.name)}">
+        <div class="media-badges"><span class="media-badge">${ratingFor(h)} / 10</span><button class="fav-btn" aria-pressed="${favs.has(h.name)}" onclick="toggleFav('${h.name.replace(/'/g,"\\'")}')" title="${favs.has(h.name)?t().favRemove:t().favAdd}" aria-label="${favs.has(h.name)?t().favRemove:t().favAdd}">${favs.has(h.name)?'❤️':'🤍'}</button></div>
         <div class="media-title"><h3>${esc(h.name)}</h3><div class="stars">${'★'.repeat(h.stars)}${'☆'.repeat(5-h.stars)}</div></div>
       </div>
       <div class="card-body">
