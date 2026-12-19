@@ -1,6 +1,6 @@
 # 🏨 فنادق مراكش — Hotels Marrakech
 
-[![Netlify Status](https://img.shields.io/badge/live-hotels--marrakech.netlify.app-00C7B7?style=for-the-badge&logo=netlify)](https://youssefoumalk1985-design.github.io/Youtech)
+[![Cloudflare Pages](https://img.shields.io/badge/live-hotels--marrakech.pages.dev-F38020?style=for-the-badge&logo=cloudflare)](https://hotels-marrakech.pages.dev)
 [![Ko-fi](https://img.shields.io/badge/support-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/hotelsmarrakech)
 [![GitHub stars](https://img.shields.io/github/stars/youssefoumalk1985-design/Youtech?style=for-the-badge)](https://github.com/youssefoumalk1985-design/Youtech/stargazers)
 
@@ -10,7 +10,7 @@ Guide gratuit et open source des meilleurs hébergements à Marrakech.
 
 ## 🌐 الموقع الحي — Live site
 
-**https://youssefoumalk1985-design.github.io/Youtech**
+**https://hotels-marrakech.pages.dev**
 
 ## ✨ المميزات — Features
 
