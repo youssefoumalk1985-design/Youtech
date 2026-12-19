@@ -18,6 +18,16 @@
 {"@context":"https://schema.org","@type":"WebSite","name":"فنادق مراكش — Hotels Marrakech","url":"https://youssefoumalk1985-design.github.io/Youtech/","author":{"@type":"Person","name":"Youssef Oumalk"},"inLanguage":["ar","fr","en"]}
 </script>
 
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What are the best areas to stay in Marrakech?","acceptedAnswer":{"@type":"Answer","text":"Medina for riads near Jemaa el-Fnaa, Hivernage and Gueliz for modern hotels, Palmeraie for resorts and villas, Agdal for quieter stays."}},
+{"@type":"Question","name":"How much does a hotel night cost in Marrakech?","acceptedAnswer":{"@type":"Answer","text":"Indicative ranges on this guide start around 350 MAD per night for budget hotels and go above 20,000 MAD for palace hotels. Prices vary by season and dates."}},
+{"@type":"Question","name":"Are prices on Hotels Marrakech exact?","acceptedAnswer":{"@type":"Answer","text":"No, prices, ratings and distances are indicative. The final price is shown on the booking site."}},
+{"@type":"Question","name":"How do I book a hotel from this guide?","acceptedAnswer":{"@type":"Answer","text":"Use the Book button on each card; it opens the hotel page or official site where you complete the booking."}},
+{"@type":"Question","name":"Quels sont les meilleurs quartiers où dormir à Marrakech ?","acceptedAnswer":{"@type":"Answer","text":"La Médina pour les riads près de Jemaa el-Fna, l'Hivernage et Guéliz pour les hôtels modernes, la Palmeraie pour les resorts et villas."}},
+{"@type":"Question","name":"ما هي أفضل المناطق للإقامة في مراكش؟","acceptedAnswer":{"@type":"Answer","text":"المدينة القديمة للرياضات قرب جامع الفنا، الحي الشتوي وجيليز للفنادق العصرية، النخيل للمنتجعات والفيلات."}}
+]}
+</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -106,6 +116,25 @@
   body.dark .bar { background:#3a2d20; }
   body.dark .about h2 { color:#f0b27a; } body.dark .about p { color:#e6d7c3; }
   body.dark .leaflet-popup-content-wrapper, body.dark .leaflet-popup-tip { background:#2b2118; color:#f3e9dc; }
+
+  .badge-value{display:inline-block;background:linear-gradient(135deg,#f6c453,#d97706);color:#431407;font-weight:800;border-radius:999px;padding:3px 12px;font-size:.82rem;box-shadow:0 2px 8px rgba(217,119,6,.4)}
+  .cmp-btn{background:#fff;border:2px solid #0f766e;color:#0f766e;border-radius:10px;padding:9px;font-weight:700;cursor:pointer;width:100%}
+  .cmp-btn.on{background:#0f766e;color:#fff}
+  .total{color:#0f766e;font-weight:700;font-size:.92rem}
+  .calc{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .calc input{width:110px;padding:12px;border:1px solid #ddd2c4;border-radius:10px;font-size:1.1rem;text-align:center}
+  .cmp-wrap{overflow-x:auto}
+  table.cmp{width:100%;border-collapse:collapse;min-width:560px}
+  table.cmp th,table.cmp td{border:1px solid #ecd9bd;padding:10px;text-align:start;vertical-align:top}
+  table.cmp th{background:#fdf6ea}
+  body.dark table.cmp th{background:#2b2118} body.dark table.cmp th,body.dark table.cmp td{border-color:#5a4632}
+  body.dark .cmp-btn{background:#2b2118} body.dark .cmp-btn.on{background:#0f766e;color:#fff}
+  body.dark .calc input{background:#2b2118;color:#f3e9dc;border-color:#5a4632}
+  .faq details{border:1px solid #ecd9bd;border-radius:12px;padding:14px 16px;margin-bottom:10px;background:rgba(255,253,248,.97)}
+  .faq summary{cursor:pointer;font-weight:700;color:#7c2d12}
+  .faq p{margin-top:8px;line-height:1.7;color:#4a3a2c}
+  body.dark .faq details{background:rgba(38,29,22,.97);border-color:#5a4632}
+  body.dark .faq summary{color:#f0b27a} body.dark .faq p{color:#e6d7c3}
   footer { text-align: center; color: #7a6a5c; padding: 26px; font-size: .88rem; }
   .empty { text-align: center; color: #7a6a5c; padding: 40px; }
 </style>
@@ -141,6 +170,19 @@
     <p id="mapNote" class="area" style="margin-bottom:12px">المواقع تقريبية حسب المنطقة. اضغط على أي علامة لعرض الثمن ورابط الحجز.</p>
     <div id="map"></div>
   </div>
+
+  <div class="panel">
+    <h2 id="calcTitle" style="margin-bottom:6px">🧮 حاسبة تكلفة الإقامة</h2>
+    <p id="calcNote" class="area" style="margin-bottom:12px"></p>
+    <div class="calc"><label id="nightsLabel" for="nights" style="font-weight:700"></label>
+    <input id="nights" type="number" min="1" max="60" value="3">
+    <span id="calcHint" class="area"></span></div>
+  </div>
+  <div class="panel" id="comparePanel">
+    <h2 id="compareTitle" style="margin-bottom:6px">⚖️ مقارنة الأماكن</h2>
+    <p id="compareNote" class="area" style="margin-bottom:12px"></p>
+    <div class="cmp-wrap" id="compareOut"></div>
+  </div>
   <div class="filters">
     <input id="q" type="search" placeholder="ابحث باسم الفندق...">
     <select id="type"><option value="">كل الأنواع</option><option value="hotel">فنادق</option><option value="riad">رياضات</option><option value="villa">فيلات للكراء</option><option value="residence">إقامات</option></select>
@@ -153,6 +195,11 @@
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>ما لقينا حتى فندق بهاد المعايير.</p>
 </div>
+
+<div class="wrap"><section class="panel faq" id="faq">
+  <h2 id="faqTitle" style="color:#7c2d12;margin-bottom:14px">❓ أسئلة شائعة</h2>
+  <div id="faqOut"></div>
+</section></div>
 <div class="wrap"><section class="panel about" id="about">
   <h2 id="aboutTitle">من نحن</h2>
   <p id="aboutText"></p>
@@ -266,6 +313,11 @@ const T = {
 Object.assign(T.ar,{allServices:'كل الخدمات',pool:'مسبح',spa:'سبا',restaurant:'مطعم',parking:'موقف سيارات',wifi:'واي فاي',family:'عائلي',gym:'قاعة رياضة',mapTitle:'🗺️ خريطة الأماكن',mapNote:'المواقع تقريبية حسب المنطقة، والخدمات تقريبية حسب النجوم والنوع. اضغط على أي علامة لعرض الثمن ورابط الحجز.',dark:'🌙 الوضع الليلي',light:'☀️ الوضع النهاري'});
 Object.assign(T.fr,{allServices:'Tous les services',pool:'Piscine',spa:'Spa',restaurant:'Restaurant',parking:'Parking',wifi:'Wi-Fi',family:'Familial',gym:'Salle de sport',mapTitle:'🗺️ Carte des lieux',mapNote:'Positions approximatives par zone ; services estimés selon les étoiles et le type. Cliquez un marqueur pour le prix et la réservation.',dark:'🌙 Mode nuit',light:'☀️ Mode jour'});
 Object.assign(T.en,{allServices:'All services',pool:'Pool',spa:'Spa',restaurant:'Restaurant',parking:'Parking',wifi:'Wi-Fi',family:'Family-friendly',gym:'Gym',mapTitle:'🗺️ Map of places',mapNote:'Locations are approximate by area; services are estimated from stars and type. Click a marker for price and booking.',dark:'🌙 Dark mode',light:'☀️ Light mode'});
+
+Object.assign(T.ar,{calcTitle:'🧮 حاسبة تكلفة الإقامة',calcNote:'اختر عدد الليالي وستظهر التكلفة الإجمالية التقريبية في كل بطاقة وفي جدول المقارنة.',nights:'عدد الليالي',calcHint:'ليلة / ليالي',totalFor:n=>'المجموع لـ '+n+' ليلة',compareTitle:'⚖️ مقارنة الأماكن',compareNote:'اضغط «قارن» في أي بطاقة لاختيار حتى 3 أماكن ومقارنتها جنباً إلى جنب.',compare:'⚖️ قارن',compared:'✅ في المقارنة',compareEmpty:'لم تختر أي مكان بعد. اختر حتى 3 أماكن من البطاقات.',feature:'الخاصية',price:'الثمن / ليلة',ratingL:'التقييم',starsL:'النجوم',areaL:'المنطقة',distL:'المسافة عن جامع الفنا',typeL:'النوع',servicesL:'الخدمات',totalL:'المجموع',bestValue:'🏆 أفضل قيمة',faqTitle:'❓ أسئلة شائعة',faq:[['ما هي أفضل المناطق للإقامة في مراكش؟','المدينة القديمة للرياضات قرب جامع الفنا، الحي الشتوي وجيليز للفنادق العصرية والمطاعم، النخيل للمنتجعات والفيلات الهادئة، وأكدال لإقامة أهدأ بثمن مناسب.'],['كم يكلف المبيت ليلة في مراكش؟','الأثمنة التقريبية في هذا الدليل تبدأ من حوالي 350 درهماً لليلة في الفنادق الاقتصادية وتتجاوز 20,000 درهم في القصور الفاخرة، وتتغير حسب الموسم والتاريخ.'],['هل الأثمنة المعروضة نهائية؟','لا، الأثمنة والتقييمات والمسافات تقريبية للمقارنة فقط، والثمن النهائي يظهر في موقع الحجز عند اختيار التواريخ.'],['كيف أحجز من هذا الدليل؟','اضغط زر «احجز» في بطاقة المكان، سيفتح صفحة الفندق في موقع الحجز أو موقعه الرسمي لإتمام الحجز مباشرة.'],['ما الفرق بين الرياض والفندق؟','الرياض دار تقليدية في المدينة القديمة حول فناء داخلي، أصغر وأكثر حميمية، بينما الفندق أكبر بخدمات أوسع مثل المسبح الكبير وقاعة الرياضة.'],['هل الدليل مجاني؟','نعم، الدليل مجاني ومفتوح المصدر. روابط الحجز قد تكون روابط شركاء تمنحنا عمولة صغيرة دون تكلفة إضافية عليك.']]});
+Object.assign(T.fr,{calcTitle:'🧮 Calculateur de coût de séjour',calcNote:'Choisissez le nombre de nuits : le total indicatif s’affiche sur chaque carte et dans le tableau comparatif.',nights:'Nombre de nuits',calcHint:'nuit(s)',totalFor:n=>'Total pour '+n+' nuit(s)',compareTitle:'⚖️ Comparer les lieux',compareNote:'Cliquez « Comparer » sur une carte pour choisir jusqu’à 3 lieux et les comparer côte à côte.',compare:'⚖️ Comparer',compared:'✅ Dans la comparaison',compareEmpty:'Aucun lieu choisi. Sélectionnez jusqu’à 3 lieux depuis les cartes.',feature:'Critère',price:'Prix / nuit',ratingL:'Note',starsL:'Étoiles',areaL:'Quartier',distL:'Distance de Jemaa el-Fna',typeL:'Type',servicesL:'Services',totalL:'Total',bestValue:'🏆 Meilleur rapport qualité-prix',faqTitle:'❓ Questions fréquentes',faq:[['Quels sont les meilleurs quartiers où dormir à Marrakech ?','La Médina pour les riads près de Jemaa el-Fna, l’Hivernage et Guéliz pour les hôtels modernes, la Palmeraie pour les resorts et villas, l’Agdal pour un séjour plus calme.'],['Combien coûte une nuit d’hôtel à Marrakech ?','Les prix indicatifs de ce guide commencent vers 350 MAD la nuit en hôtellerie économique et dépassent 20 000 MAD dans les palaces, selon la saison et les dates.'],['Les prix affichés sont-ils définitifs ?','Non, prix, notes et distances sont indicatifs pour comparer ; le prix final s’affiche sur le site de réservation.'],['Comment réserver depuis ce guide ?','Cliquez « Réserver » sur la carte du lieu : la page de l’hôtel ou son site officiel s’ouvre pour finaliser.'],['Quelle différence entre un riad et un hôtel ?','Un riad est une maison traditionnelle de la Médina autour d’un patio, plus petite et intime ; un hôtel est plus grand avec davantage de services.'],['Le guide est-il gratuit ?','Oui, gratuit et open source. Les liens de réservation peuvent être affiliés, sans coût supplémentaire pour vous.']]});
+Object.assign(T.en,{calcTitle:'🧮 Stay cost calculator',calcNote:'Pick the number of nights and the indicative total appears on every card and in the comparison table.',nights:'Number of nights',calcHint:'night(s)',totalFor:n=>'Total for '+n+' night(s)',compareTitle:'⚖️ Compare places',compareNote:'Tap “Compare” on any card to pick up to 3 places and compare them side by side.',compare:'⚖️ Compare',compared:'✅ In comparison',compareEmpty:'No place selected yet. Pick up to 3 places from the cards.',feature:'Feature',price:'Price / night',ratingL:'Rating',starsL:'Stars',areaL:'Area',distL:'Distance from Jemaa el-Fna',typeL:'Type',servicesL:'Services',totalL:'Total',bestValue:'🏆 Best value',faqTitle:'❓ Frequently asked questions',faq:[['What are the best areas to stay in Marrakech?','Medina for riads near Jemaa el-Fnaa, Hivernage and Gueliz for modern hotels, Palmeraie for resorts and villas, Agdal for a quieter stay.'],['How much does a hotel night cost in Marrakech?','Indicative prices in this guide start around 350 MAD per night for budget hotels and exceed 20,000 MAD for palace hotels, varying by season and dates.'],['Are the prices shown final?','No, prices, ratings and distances are indicative for comparison; the final price is shown on the booking site.'],['How do I book from this guide?','Tap the Book button on a place card to open its booking page or official site and complete the reservation.'],['What is the difference between a riad and a hotel?','A riad is a traditional Medina house around a courtyard, smaller and more intimate; a hotel is larger with broader services.'],['Is the guide free?','Yes, free and open source. Booking links may be affiliate links at no extra cost to you.']]});
+
 const areaT = {
  'المدينة القديمة':{fr:'Médina',en:'Medina'},'الحي الشتوي':{fr:'Hivernage',en:'Hivernage'},
  'جيليز':{fr:'Guéliz',en:'Gueliz'},'أكدال':{fr:'Agdal',en:'Agdal'},'النخيل':{fr:'Palmeraie',en:'Palmeraie'},
@@ -312,6 +364,14 @@ function setLang(l){ lang=l; document.documentElement.lang=l; document.documentE
   ['pool','spa','restaurant','parking','wifi','family','gym'].forEach((v,i)=>sv.options[i+1].text=['🏊 ','💆 ','🍽️ ','🅿️ ','📶 ','👨‍👩‍👧 ','🏋️ '][i]+t()[v]);
   document.getElementById('mapTitle').textContent=t().mapTitle;
   document.getElementById('mapNote').textContent=t().mapNote;
+  document.getElementById('calcTitle').textContent=t().calcTitle;
+  document.getElementById('calcNote').textContent=t().calcNote;
+  document.getElementById('nightsLabel').textContent=t().nights;
+  document.getElementById('calcHint').textContent=t().calcHint;
+  document.getElementById('compareTitle').textContent=t().compareTitle;
+  document.getElementById('compareNote').textContent=t().compareNote;
+  document.getElementById('faqTitle').textContent=t().faqTitle;
+  renderFaq();
   applyTheme();
   renderStats(); render();
 }
@@ -470,6 +530,33 @@ function updateMap(list){ if(!map||!markerLayer) return; markerLayer.clearLayers
       '<b>'+esc(h.name)+'</b> '+'★'.repeat(h.stars)+'<br>📍 '+esc(areaName(h.area))+
       '<br><b>'+price+' '+t().perNight+'</b><br><a target="_blank" rel="noopener" href="'+bookingUrl(h)+'">'+t().book+'</a>'); }); }
 initMap();
+
+let compareSet = new Set();
+function nightsVal(){ const n=parseInt(document.getElementById('nights').value,10); return isNaN(n)||n<1?1:Math.min(n,60); }
+function priceRange(h){ return h.price||[priceByStars[h.stars],priceByStars[h.stars]]; }
+function fmt(n){ return n.toLocaleString('en-US'); }
+const bestValueIdx = new Set([...hotels].map(h=>({i:h._i,score:parseFloat(ratingFor(h))-priceRange(h)[0]/2500})).sort((a,b)=>b.score-a.score).slice(0,10).map(x=>x.i));
+function toggleCompare(i){ if(compareSet.has(i)) compareSet.delete(i);
+  else { if(compareSet.size>=3) compareSet.delete([...compareSet][0]); compareSet.add(i); }
+  render(); document.getElementById('comparePanel').scrollIntoView({behavior:'smooth',block:'nearest'}); }
+function renderCompare(){ const out=document.getElementById('compareOut');
+  const sel=[...compareSet].map(i=>hotels[i]);
+  if(!sel.length){ out.innerHTML='<p class="empty">'+t().compareEmpty+'</p>'; return; }
+  const n=nightsVal();
+  const rows=[
+    [t().price,h=>fmt(priceRange(h)[0])+' – '+fmt(priceRange(h)[1])+' '+t().perNight],
+    [t().totalL+' ('+n+' '+t().calcHint+')',h=>fmt(priceRange(h)[0]*n)+' – '+fmt(priceRange(h)[1]*n)+' MAD'],
+    [t().ratingL,h=>ratingFor(h)+' / 10'],
+    [t().starsL,h=>'★'.repeat(h.stars)],
+    [t().typeL,h=>t()[h.type||'hotel']],
+    [t().areaL,h=>areaName(h.area)],
+    [t().distL,h=>'~'+distByArea[h.area]+' km'],
+    [t().servicesL,h=>servicesFor(h).map(x=>serviceIcons[x]+' '+t()[x]).join(' · ')]
+  ];
+  out.innerHTML='<table class="cmp"><tr><th>'+t().feature+'</th>'+sel.map(h=>'<th>'+esc(h.name)+(bestValueIdx.has(h._i)?' <span class="badge-value">'+t().bestValue+'</span>':'')+'<br><a target="_blank" rel="noopener" href="'+bookingUrl(h)+'">'+t().book+'</a></th>').join('')+'</tr>'+
+    rows.map(r=>'<tr><th>'+r[0]+'</th>'+sel.map(h=>'<td>'+r[1](h)+'</td>').join('')+'</tr>').join('')+'</table>'; }
+function renderFaq(){ document.getElementById('faqOut').innerHTML=t().faq.map(q=>'<details><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>').join(''); }
+
 function render(){
   const q = document.getElementById('q').value.trim().toLowerCase();
   const st = document.getElementById('stars').value;
@@ -492,13 +579,15 @@ function render(){
     <div class="card">
       <img loading="lazy" src="${photoFor(h)}" alt="${h.name}">
       <h3>${h.name} <button onclick="toggleFav('${h.name.replace(/'/g,"\\'")}')" title="${favs.has(h.name)?t().favRemove:t().favAdd}" style="background:none;border:none;font-size:1.3rem;cursor:pointer;vertical-align:middle">${favs.has(h.name)?'❤️':'🤍'}</button></h3>
-      <div><span class="rating">${ratingFor(h)} <small>${t().rating}</small></span></div>
+      <div><span class="rating">${ratingFor(h)} <small>${t().rating}</small></span> ${bestValueIdx.has(h._i)?'<span class="badge-value">'+t().bestValue+'</span>':''}</div>
       <div class="area">🏷️ ${t()[h.type||'hotel']}</div>
       <div class="services">${servicesFor(h).map(s=>serviceIcons[s]+' '+t()[s]).join(' · ')}</div>
       <div class="stars">${'★'.repeat(h.stars)}${'☆'.repeat(5-h.stars)}</div>
       <div class="area">📍 ${areaName(h.area)} — Marrakech</div>
       <div class="area">🚶 ~${distByArea[h.area]} ${t().km}</div>
       <div class="price">${h.price ? h.price[0].toLocaleString('en-US')+' – '+h.price[1].toLocaleString('en-US') : t().from+priceByStars[h.stars]} ${t().perNight}</div>
+      <div class="total">🧮 ${t().totalFor(nightsVal())}: ${fmt(priceRange(h)[0]*nightsVal())} – ${fmt(priceRange(h)[1]*nightsVal())} MAD</div>
+      <button class="cmp-btn ${compareSet.has(h._i)?'on':''}" onclick="toggleCompare(${h._i})">${compareSet.has(h._i)?t().compared:t().compare}</button>
       <div class="btns">
         <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name + ' Marrakech')}">${t().map}</a>
         <a class="book" target="_blank" rel="noopener" href="${bookingUrl(h)}">${t().book}</a>
@@ -508,8 +597,9 @@ function render(){
   document.getElementById('empty').hidden = list.length > 0;
   document.getElementById('favLabel').textContent='❤️ '+t().fav+' ('+favs.size+')';
   updateMap(list);
+  renderCompare();
 }
-['q','type','stars','area','service','sort','favOnly'].forEach(id=>document.getElementById(id).addEventListener('input', render));
+['q','type','stars','area','service','sort','favOnly','nights'].forEach(id=>document.getElementById(id).addEventListener('input', render));
 applyTheme();
 setLang('ar');
 </script>
