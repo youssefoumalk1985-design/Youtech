@@ -14,7 +14,7 @@ Guide gratuit et open source des meilleurs hébergements à Marrakech.
 
 ## ✨ المميزات — Features
 
-- 🏨 **55 بلاصة**: فنادق من 3 حتى 5 نجوم، رياضات، فيلات للكراء وإقامات
+- 🏨 **85 بلاصة**: فنادق من 3 حتى 5 نجوم، رياضات، فيلات للكراء وإقامات
 - 🔍 البحث والتصفية حسب النوع والنجوم والمنطقة، والترتيب حسب الثمن والنجوم والقرب من جامع الفنا
 - 💰 الأثمنة التقريبية وتقييمات الزوار والمسافة على ساحة جامع الفنا
 - 📍 زر الموقع في خرائط Google وزر الحجز في Booking.com لكل بلاصة
@@ -24,7 +24,7 @@ Guide gratuit et open source des meilleurs hébergements à Marrakech.
 
 ## 🛠️ التقنيات — Tech
 
-HTML, CSS, JavaScript — بلا أي مكتبات. الاستضافة على Netlify مع نشر تلقائي من GitHub.
+HTML, CSS, JavaScript — بلا أي مكتبات. الاستضافة على Cloudflare Pages (https://hotels-marrakech.pages.dev) مع نشر تلقائي من GitHub.
 
 ## 🚀 التشغيل محلياً — Run locally
 
