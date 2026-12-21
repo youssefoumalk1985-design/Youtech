@@ -2,6 +2,7 @@
 
 [![Cloudflare Pages](https://img.shields.io/badge/live-hotels--marrakech.pages.dev-F38020?style=for-the-badge&logo=cloudflare)](https://hotels-marrakech.pages.dev)
 [![Ko-fi](https://img.shields.io/badge/support-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/hotelsmarrakech)
+[![Patreon](https://img.shields.io/badge/Patreon-FF424D?style=for-the-badge&logo=patreon&logoColor=white)](https://www.patreon.com/c/HotelsMarrakech)
 [![GitHub stars](https://img.shields.io/github/stars/youssefoumalk1985-design/Youtech?style=for-the-badge)](https://github.com/youssefoumalk1985-design/Youtech/stargazers)
 
 دليل مجاني ومفتوح المصدر لأفضل بلايص الإقامة في مراكش، المدينة الحمراء.
@@ -42,7 +43,8 @@ Issues and pull requests are welcome.
 
 ## ❤️ الدعم — Support
 
-إلا عجبك المشروع، تقدر تدعمو من هنا: https://ko-fi.com/hotelsmarrakech
+إلا عجبك المشروع، تقدر تدعمو من هنا: https://www.patreon.com/c/HotelsMarrakech
+ولا من Ko-fi: https://ko-fi.com/hotelsmarrakech
 
 ## 👤 المؤلف — Author
 
