@@ -805,7 +805,7 @@ function render(){
   grid.innerHTML = list.map(h=>`
     <article class="card">
       <div class="card-media">
-        <img loading="lazy" decoding="async" width="800" height="500" src="${photoFor(h)}" alt="${esc(h.name)}">
+        <img loading="lazy" decoding="async" width="800" height="500" src="${photoFor(h)}" alt="${esc(h.name)} — ${esc(t()[h.type||'hotel'])} ${esc(areaName(h.area))}, Marrakech">
         <div class="media-badges"><span class="media-badge">${ratingFor(h)} / 10</span><button class="fav-btn" aria-pressed="${favs.has(h.name)}" onclick="toggleFav('${h.name.replace(/'/g,"\\'")}')" title="${favs.has(h.name)?t().favRemove:t().favAdd}" aria-label="${favs.has(h.name)?t().favRemove:t().favAdd}">${favs.has(h.name)?'❤️':'🤍'}</button></div>
         <div class="media-title"><h3><a href="hotel/${placeSlugs[h._i]}.html" style="color:inherit;text-decoration:none">${esc(h.name)}</a></h3><div class="stars">${'★'.repeat(h.stars)}${'☆'.repeat(5-h.stars)}</div></div>
       </div>
