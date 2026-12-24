@@ -339,6 +339,16 @@
     .card:hover,.actions a:hover{transform:none}
     .card:hover .card-media img{transform:none}
   }
+  .review-stars{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+  .review-stars button{min-width:52px;min-height:52px;font-size:1.7rem;line-height:1;border:2px solid #ecd9bd;border-radius:14px;background:#fff;cursor:pointer;color:#d6c7b2}
+  .review-stars button.on{color:#f59e0b;border-color:#f59e0b;background:#fff7e0}
+  .review-form{display:grid;gap:12px}
+  .review-form input,.review-form textarea{width:100%;box-sizing:border-box;padding:14px;border:1px solid #ddd2c4;border-radius:12px;font:inherit;background:#fff;color:#431407}
+  .review-form textarea{min-height:110px;resize:vertical}
+  .review-send{min-height:52px;border:0;border-radius:14px;background:#25d366;color:#fff;font:inherit;font-weight:800;cursor:pointer;padding:14px}
+  .review-note{color:#7a6a5c;font-size:.92rem}
+  body.dark .review-form input,body.dark .review-form textarea,body.dark .review-stars button{background:#2f241b;color:#f3e9dc;border-color:#5a4632}
+  body.dark .review-stars button.on{color:#fbbf24;border-color:#fbbf24;background:#3a2a16}
   @media print{.actions,.filters,.results-line,.lang-switch,.hero-search{display:none!important}header{min-height:auto}}
 </style>
 </head>
@@ -406,6 +416,16 @@
   <p class="empty" id="empty" hidden>ما لقينا حتى فندق بهاد المعايير.</p>
 </div>
 
+<div class="wrap"><section class="panel" id="reviews">
+  <h2 id="reviewTitle">⭐ قيّم الموقع وخلّي رأيك</h2>
+  <p class="review-note" id="reviewNote">رأيك كيعاوننا نحسّنو الموقع. الإرسال كيفتح واتساب برسالة جاهزة، بلا تخزين في الموقع.</p>
+  <form class="review-form" id="reviewForm">
+    <div class="review-stars" id="reviewStars" role="radiogroup" aria-label="Rating"></div>
+    <input id="reviewName" type="text" autocomplete="name" maxlength="60" placeholder="الاسم (اختياري)">
+    <textarea id="reviewText" maxlength="600" placeholder="كتب رأيك هنا..."></textarea>
+    <button class="review-send" id="reviewSend" type="submit">📱 صيفط رأيك في واتساب</button>
+  </form>
+</section></div>
 <div class="wrap"><section class="panel faq" id="faq">
   <h2 id="faqTitle" style="color:#7c2d12;margin-bottom:14px">❓ أسئلة شائعة</h2>
   <div id="faqOut"></div>
@@ -535,6 +555,9 @@ Object.assign(T.en,{skip:'Skip to results',heroKicker:'🇲🇦 Koutoubia · Atl
 Object.assign(T.ar,{docTitle:'فنادق مراكش | رياضات وفيلات وإقامات — أثمنة ومواقع وحجز',footer:'<b>Youssef Oumalk</b> © 2026 — فنادق مراكش. مشروع من إعداد وتطوير يوسف أومالك، مراكش، المغرب 🇲🇦<br>الأثمنة والتقييمات تقريبية وتتغير حسب الموسم وتاريخ الحجز. صورة الخلفية: الكتبية وجبال الأطلس، Paul Macallan عبر Unsplash. شريط الزليج: Aemazy عبر Wikimedia Commons. بعض الصور حقيقية من Wikimedia Commons والباقي توضيحي حتى تتوفر صور مرخصة لكل فندق. المسافات تقريبية حسب المنطقة.'});
 Object.assign(T.fr,{docTitle:'Hôtels de Marrakech | Riads, villas et résidences — prix, lieux et réservation',footer:'<b>Youssef Oumalk</b> © 2026 — Hôtels de Marrakech. Projet créé et développé par Youssef Oumalk, Marrakech, Maroc 🇲🇦<br>Les prix et notes sont indicatifs et varient selon la saison et les dates. Photo de fond : Koutoubia et Atlas, Paul Macallan via Unsplash. Bande de zellige : Aemazy via Wikimedia Commons. Certaines photos sont réelles (Wikimedia Commons), les autres illustratives. Distances approximatives par quartier.'});
 Object.assign(T.en,{docTitle:'Marrakech Hotels | Riads, villas and residences — prices, places and booking',footer:'<b>Youssef Oumalk</b> © 2026 — Marrakech Hotels. Created and developed by Youssef Oumalk, Marrakech, Morocco 🇲🇦<br>Prices and ratings are indicative and vary by season and dates. Background photo: Koutoubia and the Atlas, Paul Macallan via Unsplash. Zellige strip: Aemazy via Wikimedia Commons. Some photos are real (Wikimedia Commons), others illustrative. Distances are approximate by area.'});
+Object.assign(T.ar,{reviewTitle:'⭐ قيّم الموقع وخلّي رأيك',reviewNote:'رأيك كيعاوننا نحسّنو الموقع. الإرسال كيفتح واتساب برسالة جاهزة، بلا تخزين في الموقع.',reviewName:'الاسم (اختياري)',reviewText:'كتب رأيك هنا...',reviewSend:'📱 صيفط رأيك في واتساب',reviewStars:'التقييم بالنجوم',reviewMsg:(s,n,r)=>'السلام يوسف، قيّمت موقع فنادق مراكش بـ '+s+'/5 نجوم.'+(n?'\nالاسم: '+n:'')+(r?'\nرأيي: '+r:'')});
+Object.assign(T.fr,{reviewTitle:'⭐ Évaluez le site et donnez votre avis',reviewNote:'Votre avis nous aide à améliorer le site. L’envoi ouvre WhatsApp avec un message prêt, sans stockage sur le site.',reviewName:'Nom (optionnel)',reviewText:'Écrivez votre avis ici...',reviewSend:'📱 Envoyer mon avis sur WhatsApp',reviewStars:'Note en étoiles',reviewMsg:(s,n,r)=>'Bonjour Youssef, je note le site Hôtels de Marrakech '+s+'/5 étoiles.'+(n?'\nNom : '+n:'')+(r?'\nMon avis : '+r:'')});
+Object.assign(T.en,{reviewTitle:'⭐ Rate the site and leave your opinion',reviewNote:'Your opinion helps us improve the site. Sending opens WhatsApp with a ready message, with no storage on the site.',reviewName:'Name (optional)',reviewText:'Write your opinion here...',reviewSend:'📱 Send my opinion on WhatsApp',reviewStars:'Star rating',reviewMsg:(s,n,r)=>'Hello Youssef, I rate the Marrakech Hotels site '+s+'/5 stars.'+(n?'\nName: '+n:'')+(r?'\nMy opinion: '+r:'')});
 const areaT = {
  'المدينة القديمة':{fr:'Médina',en:'Medina'},'الحي الشتوي':{fr:'Hivernage',en:'Hivernage'},
  'جيليز':{fr:'Guéliz',en:'Gueliz'},'أكدال':{fr:'Agdal',en:'Agdal'},'النخيل':{fr:'Palmeraie',en:'Palmeraie'},
@@ -597,6 +620,12 @@ function setLang(l){ if(!T[l]) l='ar'; lang=l; store.set('youtechLang',l); docum
   document.getElementById('compareTitle').textContent=t().compareTitle;
   document.getElementById('compareNote').textContent=t().compareNote;
   document.getElementById('faqTitle').textContent=t().faqTitle;
+  document.getElementById('reviewTitle').textContent=t().reviewTitle;
+  document.getElementById('reviewNote').textContent=t().reviewNote;
+  document.getElementById('reviewName').placeholder=t().reviewName;
+  document.getElementById('reviewText').placeholder=t().reviewText;
+  document.getElementById('reviewSend').textContent=t().reviewSend;
+  document.getElementById('reviewStars').setAttribute('aria-label',t().reviewStars);
   renderFaq();
   applyTheme();
   renderStats(); render();
@@ -836,6 +865,12 @@ mainQ.addEventListener('input',()=>{heroQ.value=mainQ.value;});
 document.getElementById('heroSearchForm').addEventListener('submit',e=>{e.preventDefault();mainQ.value=heroQ.value;render();document.getElementById('grid').scrollIntoView({behavior:'smooth',block:'start'});});
 document.getElementById('resetFilters').addEventListener('click',()=>{['q','heroQ'].forEach(id=>document.getElementById(id).value='');['type','stars','area','service','sort'].forEach(id=>document.getElementById(id).value='');document.getElementById('favOnly').checked=false;render();});
 ['q','type','stars','area','service','sort','favOnly','nights'].forEach(id=>document.getElementById(id).addEventListener('input', render));
+let reviewRating=5;
+const reviewStars=document.getElementById('reviewStars');
+function paintReviewStars(){[...reviewStars.children].forEach((b,i)=>{const on=i<reviewRating;b.classList.toggle('on',on);b.setAttribute('aria-checked',i+1===reviewRating?'true':'false');});}
+for(let i=1;i<=5;i++){const b=document.createElement('button');b.type='button';b.textContent='★';b.setAttribute('role','radio');b.setAttribute('aria-label',i+'/5');b.addEventListener('click',()=>{reviewRating=i;paintReviewStars();});reviewStars.appendChild(b);}
+paintReviewStars();
+document.getElementById('reviewForm').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('reviewName').value.trim(),r=document.getElementById('reviewText').value.trim();window.open('https://wa.me/212669731146?text='+encodeURIComponent(t().reviewMsg(reviewRating,n,r)),'_blank','noopener');});
 applyTheme();
 setLang(lang);
 </script>
