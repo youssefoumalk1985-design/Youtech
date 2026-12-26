@@ -15,6 +15,11 @@
 <meta name="description" content="فنادق مراكش: دليل مجاني فيه 85 فندقاً ورياضاً وفيلا للكراء وإقامة من 3 إلى 5 نجوم في المدينة القديمة وجيليز والحي الشتوي والنخيل، مع الأثمنة التقريبية والتقييمات والمسافة عن جامع الفنا وروابط الحجز. Hôtels, riads pas chers et villas à Marrakech — cheap hotels, riads and villas in Marrakech, Morocco.">
 <meta name="keywords" content="فنادق مراكش, فنادق مراكش رخيصة, أفضل فنادق مراكش, فنادق مراكش 5 نجوم, فنادق مراكش مع مسبح, رياض مراكش, رياضات مراكش, رياض رخيص مراكش, فيلات للكراء مراكش, إقامة مراكش, سكن مراكش, حجز فندق مراكش, فنادق قرب جامع الفنا, فنادق المدينة القديمة مراكش, فنادق جيليز, فنادق الحي الشتوي, فنادق النخيل مراكش, hôtels Marrakech, hôtel Marrakech pas cher, meilleurs hôtels Marrakech, riads Marrakech pas cher, riad Marrakech médina, villa location Marrakech, hébergement Marrakech, où dormir à Marrakech, hôtel Marrakech piscine, Marrakech hotels, cheap hotels Marrakech, best hotels Marrakech, riads Marrakech, villas Marrakech, where to stay Marrakech, hotels near Jemaa el-Fna, Marrakech accommodation, Morocco hotels">
 <meta name="author" content="Youssef Oumalk">
+<link rel="icon" type="image/png" href="assets/logo-240.png">
+<link rel="apple-touch-icon" href="assets/logo-240.png">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1597212618440-806262de4f6b?w=1080&q=80&auto=format&fit=crop" media="(max-width:760px)">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1597212618440-806262de4f6b?w=1920&q=80&auto=format&fit=crop" media="(min-width:761px)">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="dns-prefetch" href="https://tile.openstreetmap.org">
@@ -350,13 +355,32 @@
   body.dark .review-form input,body.dark .review-form textarea,body.dark .review-stars button{background:#2f241b;color:#f3e9dc;border-color:#5a4632}
   body.dark .review-stars button.on{color:#fbbf24;border-color:#fbbf24;background:#3a2a16}
   @media print{.actions,.filters,.results-line,.lang-switch,.hero-search{display:none!important}header{min-height:auto}}
+
+  /* Professional polish v2: trust, quick filters, guides, back-to-top, mobile hero */
+  .trust-line{margin-top:14px;color:#fff;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.6);font-size:.95rem}
+  .guide-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px;position:relative;z-index:2}
+  .guide-links a{background:rgba(255,253,248,.94);color:#7c2d12;font-weight:800;text-decoration:none;border-radius:999px;padding:11px 18px;min-height:46px;display:inline-flex;align-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .guide-links a:hover{background:#f6c453}
+  .quick-filters{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}
+  .quick-filters::-webkit-scrollbar{display:none}
+  .quick-filters button{flex:0 0 auto;min-height:46px;border:2px solid #e3c9a3;background:rgba(255,253,248,.96);color:#7c2d12;border-radius:999px;padding:9px 16px;font:inherit;font-weight:800;cursor:pointer}
+  .quick-filters button:hover,.quick-filters button.on{background:#7c2d12;color:#fff;border-color:#7c2d12}
+  body.dark .quick-filters button{background:#2b2118;color:#f0b27a;border-color:#5a4632}
+  body.dark .quick-filters button.on{background:#f6c453;color:#431407}
+  #toTop{position:fixed;inset-inline-end:16px;bottom:18px;z-index:120;width:52px;height:52px;border:0;border-radius:50%;background:#7c2d12;color:#fff;font-size:1.35rem;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s ease}
+  #toTop.show{opacity:1;pointer-events:auto}
+  @media(max-width:760px){
+    body,body.dark{background-image:linear-gradient(rgba(250,243,232,.88),rgba(250,243,232,.92)),url("https://images.unsplash.com/photo-1597212618440-806262de4f6b?w=1080&q=80&auto=format&fit=crop")}
+    body.dark{background-image:linear-gradient(rgba(23,17,13,.90),rgba(23,17,13,.94)),url("https://images.unsplash.com/photo-1597212618440-806262de4f6b?w=1080&q=80&auto=format&fit=crop")}
+    header{background-image:linear-gradient(rgba(67,20,7,.55),rgba(124,45,18,.62)),url("https://images.unsplash.com/photo-1597212618440-806262de4f6b?w=1080&q=80&auto=format&fit=crop")}
+    .guide-links a{flex:1 1 100%;justify-content:center;text-align:center}
+  }
+  @media print{#toTop,.quick-filters{display:none!important}}
 </style>
 </head>
-<body data-design-refresh="impeccable-polish-v1">
+<body data-design-refresh="professional-polish-v2">
 <a class="skip-link" id="skipLink" href="#grid">تخطي إلى النتائج</a>
-<div class="atlas-page" aria-hidden="true"><div class="atlas-sun"></div><div class="atlas-yaz">ⵣ</div><div class="atlas-cloud c1"></div><div class="atlas-cloud c2"></div><div class="atlas-layer atlas-back"><svg viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 320 L0 210 L150 105 L260 185 L410 55 L545 175 L690 80 L825 190 L975 45 L1115 175 L1250 95 L1440 205 L1440 320 Z" fill="#c05621"/><path d="M382 82 L410 55 L438 82 L422 94 L410 86 L398 96 Z" fill="#ffffff" fill-opacity=".8"/><path d="M947 72 L975 45 L1003 72 L987 84 L975 76 L963 86 Z" fill="#ffffff" fill-opacity=".8"/></svg></div><div class="atlas-layer atlas-mid"><svg viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 320 L0 245 L180 130 L320 225 L500 90 L650 220 L815 115 L970 235 L1140 100 L1290 215 L1440 140 L1440 320 Z" fill="#9a3412"/><path d="M470 118 L500 90 L530 118 L514 130 L500 121 L486 132 Z" fill="#ffffff" fill-opacity=".8"/><path d="M1110 128 L1140 100 L1170 128 L1154 140 L1140 131 L1126 142 Z" fill="#ffffff" fill-opacity=".8"/></svg></div><div class="atlas-layer atlas-front"><svg viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 320 L0 275 L210 175 L390 265 L590 155 L780 270 L985 165 L1180 270 L1330 195 L1440 250 L1440 320 Z" fill="#7c2d12"/><path d="M558 184 L590 155 L622 184 L605 196 L590 186 L575 198 Z" fill="#ffffff" fill-opacity=".8"/><path d="M953 194 L985 165 L1017 194 L1000 206 L985 196 L970 208 Z" fill="#ffffff" fill-opacity=".8"/></svg></div></div>
 <header>
-  <div class="atlas-animated" aria-hidden="true"><div class="atlas-sun"></div><div class="atlas-yaz">ⵣ</div><div class="atlas-cloud c1"></div><div class="atlas-cloud c2"></div><div class="atlas-layer atlas-back"><svg viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 320 L0 210 L150 105 L260 185 L410 55 L545 175 L690 80 L825 190 L975 45 L1115 175 L1250 95 L1440 205 L1440 320 Z" fill="#7c4a2d"/><path d="M382 82 L410 55 L438 82 L422 94 L410 86 L398 96 Z" fill="#ffffff" fill-opacity="0.75"/><path d="M947 72 L975 45 L1003 72 L987 84 L975 76 L963 86 Z" fill="#ffffff" fill-opacity="0.75"/><path d="M122 130 L150 105 L178 130 L164 140 L150 132 L137 142 Z" fill="#ffffff" fill-opacity="0.75"/></svg></div><div class="atlas-layer atlas-mid"><svg viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 320 L0 245 L180 130 L320 225 L500 90 L650 220 L815 115 L970 235 L1140 100 L1290 215 L1440 140 L1440 320 Z" fill="#5b2d16"/><path d="M470 118 L500 90 L530 118 L514 130 L500 121 L486 132 Z" fill="#ffffff" fill-opacity="0.9"/><path d="M1110 128 L1140 100 L1170 128 L1154 140 L1140 131 L1126 142 Z" fill="#ffffff" fill-opacity="0.9"/><path d="M150 157 L180 130 L210 157 L195 168 L180 159 L166 170 Z" fill="#ffffff" fill-opacity="0.9"/></svg></div><div class="atlas-layer atlas-front"><svg viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path d="M0 320 L0 275 L210 175 L390 265 L590 155 L780 270 L985 165 L1180 270 L1330 195 L1440 250 L1440 320 Z" fill="#2f1609"/><path d="M558 184 L590 155 L622 184 L605 196 L590 186 L575 198 Z" fill="#ffffff" fill-opacity="0.95"/><path d="M953 194 L985 165 L1017 194 L1000 206 L985 196 L970 208 Z" fill="#ffffff" fill-opacity="0.95"/></svg></div></div>
   <div class="lang-switch" role="group" aria-label="Language / Langue / اللغة">
     <button type="button" data-lang="ar" onclick="setLang('ar')" aria-pressed="true">العربية</button>
     <button type="button" data-lang="fr" onclick="setLang('fr')" aria-pressed="false">Français</button>
@@ -370,13 +394,14 @@
     <input id="heroQ" type="search" placeholder="ابحث باسم الفندق..." aria-label="Search">
     <button type="submit" id="heroSearchBtn">ابحث</button>
   </form>
+  <p class="trust-line" id="trustLine">✓ دليل مجاني · بلا حساب · أثمنة تقريبية واضحة · حجز مباشر</p>
   <div class="hero-meta"><span id="heroCount">85 مكاناً</span><span id="heroTypes">فنادق · رياضات · فيلات · إقامات</span><span id="heroLangs">العربية · Français · English</span></div>
   <div class="author-badge" aria-label="Youssef Oumalk">
     <span class="yo" aria-hidden="true">YO</span>
     <span class="who"><small class="by" id="byLabel">من إعداد وتطوير</small><b class="name">Youssef Oumalk</b> <small class="role" id="roleLabel">· مطور ويب — مراكش، المغرب 🇲🇦</small></span>
   </div>
   <div class="actions"><a id="contactBtn" target="_blank" rel="noopener" href="https://wa.me/212669731146?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D9%8A%D9%88%D8%B3%D9%81%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%20%D9%81%D9%86%D8%A7%D8%AF%D9%82%20%D9%85%D8%B1%D8%A7%D9%83%D8%B4">📱 تواصل معايا في واتساب</a><a id="fbBtn" target="_blank" rel="noopener" href="https://www.facebook.com/share/1JDUCKpXop/">📘 فيسبوك ديالي</a><a id="supportBtn" target="_blank" rel="noopener" href="https://ko-fi.com/hotelsmarrakech"><span class="heart3d">❤️</span><span id="supportLabel">ادعم المشروع</span></a><a id="patreonBtn" target="_blank" rel="noopener" href="https://www.patreon.com/c/HotelsMarrakech">🧡 <span id="patreonLabel">ادعم في Patreon</span></a><a id="shareSite" target="_blank" rel="noopener">💬 شارك الموقع في واتساب</a></div>
-<p style="text-align:center;padding:10px"><a href="guide/atlas-marrakech-one-day.html">⛰️🌇 برنامج يوم كامل: الأطلس صباحاً ومراكش مساءً · One day: Atlas & Marrakech</a> · <a href="guide/index.html">📖 أدلة سياحية مراكش · Guides Marrakech · Marrakech guides</a></p>
+<nav class="guide-links" aria-label="Guides"><a href="guide/atlas-marrakech-one-day.html">⛰️🌇 <span id="guideOneDay">برنامج يوم كامل: الأطلس صباحاً ومراكش مساءً</span></a><a href="guide/index.html">📖 <span id="guideAll">أدلة سياحية مراكش</span></a></nav>
 </header>
 <div class="wrap">
   <div class="stats" id="stats"></div>
@@ -402,6 +427,7 @@
     <p id="compareNote" class="area" style="margin-bottom:12px"></p>
     <div class="cmp-wrap" id="compareOut"></div>
   </div>
+  <div class="quick-filters" id="quickFilters" role="group" aria-label="Quick filters"></div>
   <div class="filters">
     <input id="q" type="search" placeholder="ابحث باسم الفندق...">
     <select id="type"><option value="">كل الأنواع</option><option value="hotel">فنادق</option><option value="riad">رياضات</option><option value="villa">فيلات للكراء</option><option value="residence">إقامات</option></select>
@@ -441,6 +467,7 @@
   <p id="contactText"></p>
 </section></div>
 <footer id="siteFooter"><b>Youssef Oumalk</b> © 2026 — فنادق مراكش. مشروع من إعداد وتطوير يوسف أومالك، مراكش، المغرب 🇲🇦<br> الأثمنة والتقييمات تقريبية وتتغير حسب الموسم وتاريخ الحجز. صورة الخلفية: الكتبية وجبال الأطلس، Paul Macallan عبر Unsplash. شريط الزليج: Aemazy عبر Wikimedia Commons. بعض الصور حقيقية من Wikimedia Commons والباقي توضيحي حتى تتوفر صور مرخصة لكل فندق. المسافات تقريبية حسب المنطقة.</footer>
+<button id="toTop" type="button" aria-label="Back to top">↑</button>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 const hotels = [
@@ -549,9 +576,9 @@ Object.assign(T.fr,{calcTitle:'🧮 Calculateur de coût de séjour',calcNote:'C
 Object.assign(T.en,{calcTitle:'🧮 Stay cost calculator',calcNote:'Pick the number of nights and the indicative total appears on every card and in the comparison table.',nights:'Number of nights',calcHint:'night(s)',totalFor:n=>'Total for '+n+' night(s)',compareTitle:'⚖️ Compare places',compareNote:'Tap “Compare” on any card to pick up to 3 places and compare them side by side.',compare:'⚖️ Compare',compared:'✅ In comparison',compareEmpty:'No place selected yet. Pick up to 3 places from the cards.',feature:'Feature',price:'Price / night',ratingL:'Rating',starsL:'Stars',areaL:'Area',distL:'Distance from Jemaa el-Fna',typeL:'Type',servicesL:'Services',totalL:'Total',bestValue:'🏆 Best value',faqTitle:'❓ Frequently asked questions',faq:[['What are the best areas to stay in Marrakech?','Medina for riads near Jemaa el-Fnaa, Hivernage and Gueliz for modern hotels, Palmeraie for resorts and villas, Agdal for a quieter stay.'],['How much does a hotel night cost in Marrakech?','Indicative prices in this guide start around 350 MAD per night for budget hotels and exceed 20,000 MAD for palace hotels, varying by season and dates.'],['Are the prices shown final?','No, prices, ratings and distances are indicative for comparison; the final price is shown on the booking site.'],['How do I book from this guide?','Tap the Book button on a place card to open its booking page or official site and complete the reservation.'],['What is the difference between a riad and a hotel?','A riad is a traditional Medina house around a courtyard, smaller and more intimate; a hotel is larger with broader services.'],['Is the guide free?','Yes, free and open source. Booking links may be affiliate links at no extra cost to you.']]});
 
 
-Object.assign(T.ar,{skip:'تخطي إلى النتائج',heroKicker:'🇲🇦 الكتبية · الأطلس · المدينة الحمراء',heroSearch:'ابحث',heroCount:'85 مكاناً',heroTypes:'فنادق · رياضات · فيلات · إقامات',results:n=>n+' مكاناً',reset:'إعادة تعيين الفلاتر'});
-Object.assign(T.fr,{skip:'Aller aux résultats',heroKicker:'🇲🇦 Koutoubia · Atlas · Ville rouge',heroSearch:'Rechercher',heroCount:'85 lieux',heroTypes:'Hôtels · Riads · Villas · Résidences',results:n=>n+' lieu(x)',reset:'Réinitialiser les filtres'});
-Object.assign(T.en,{skip:'Skip to results',heroKicker:'🇲🇦 Koutoubia · Atlas · Red City',heroSearch:'Search',heroCount:'85 places',heroTypes:'Hotels · Riads · Villas · Residences',results:n=>n+' place(s)',reset:'Reset filters'});
+Object.assign(T.ar,{skip:'تخطي إلى النتائج',heroKicker:'🇲🇦 الكتبية · الأطلس · المدينة الحمراء',heroSearch:'ابحث',heroCount:'85 مكاناً',heroTypes:'فنادق · رياضات · فيلات · إقامات',results:n=>n+' مكاناً',reset:'إعادة تعيين الفلاتر',trust:'✓ دليل مجاني · بلا حساب · أثمنة تقريبية واضحة · حجز مباشر',guideOneDay:'برنامج يوم كامل: الأطلس صباحاً ومراكش مساءً',guideAll:'أدلة سياحية مراكش',toTop:'رجع للفوق',quick:[['الكل',''],['🏛️ المدينة القديمة','area:المدينة القديمة'],['🌴 النخيل','area:النخيل'],['🏙️ جيليز','area:جيليز'],['❄️ الحي الشتوي','area:الحي الشتوي'],['💸 الأرخص','sort:priceAsc'],['⭐ 5 نجوم','stars:5'],['🏡 رياضات','type:riad'],['🏊 مع مسبح','service:pool']]});
+Object.assign(T.fr,{skip:'Aller aux résultats',heroKicker:'🇲🇦 Koutoubia · Atlas · Ville rouge',heroSearch:'Rechercher',heroCount:'85 lieux',heroTypes:'Hôtels · Riads · Villas · Résidences',results:n=>n+' lieu(x)',reset:'Réinitialiser les filtres',trust:'✓ Guide gratuit · sans compte · prix indicatifs clairs · réservation directe',guideOneDay:'Une journée : Atlas le matin, Marrakech le soir',guideAll:'Guides touristiques de Marrakech',toTop:'Retour en haut',quick:[['Tout',''],['🏛️ Médina','area:المدينة القديمة'],['🌴 Palmeraie','area:النخيل'],['🏙️ Guéliz','area:جيليز'],['❄️ Hivernage','area:الحي الشتوي'],['💸 Pas cher','sort:priceAsc'],['⭐ 5 étoiles','stars:5'],['🏡 Riads','type:riad'],['🏊 Piscine','service:pool']]});
+Object.assign(T.en,{skip:'Skip to results',heroKicker:'🇲🇦 Koutoubia · Atlas · Red City',heroSearch:'Search',heroCount:'85 places',heroTypes:'Hotels · Riads · Villas · Residences',results:n=>n+' place(s)',reset:'Reset filters',trust:'✓ Free guide · no account · clear indicative prices · direct booking',guideOneDay:'One day: Atlas in the morning, Marrakech in the evening',guideAll:'Marrakech travel guides',toTop:'Back to top',quick:[['All',''],['🏛️ Medina','area:المدينة القديمة'],['🌴 Palmeraie','area:النخيل'],['🏙️ Gueliz','area:جيليز'],['❄️ Hivernage','area:الحي الشتوي'],['💸 Cheapest','sort:priceAsc'],['⭐ 5 stars','stars:5'],['🏡 Riads','type:riad'],['🏊 Pool','service:pool']]});
 Object.assign(T.ar,{docTitle:'فنادق مراكش | رياضات وفيلات وإقامات — أثمنة ومواقع وحجز',footer:'<b>Youssef Oumalk</b> © 2026 — فنادق مراكش. مشروع من إعداد وتطوير يوسف أومالك، مراكش، المغرب 🇲🇦<br>الأثمنة والتقييمات تقريبية وتتغير حسب الموسم وتاريخ الحجز. صورة الخلفية: الكتبية وجبال الأطلس، Paul Macallan عبر Unsplash. شريط الزليج: Aemazy عبر Wikimedia Commons. بعض الصور حقيقية من Wikimedia Commons والباقي توضيحي حتى تتوفر صور مرخصة لكل فندق. المسافات تقريبية حسب المنطقة.'});
 Object.assign(T.fr,{docTitle:'Hôtels de Marrakech | Riads, villas et résidences — prix, lieux et réservation',footer:'<b>Youssef Oumalk</b> © 2026 — Hôtels de Marrakech. Projet créé et développé par Youssef Oumalk, Marrakech, Maroc 🇲🇦<br>Les prix et notes sont indicatifs et varient selon la saison et les dates. Photo de fond : Koutoubia et Atlas, Paul Macallan via Unsplash. Bande de zellige : Aemazy via Wikimedia Commons. Certaines photos sont réelles (Wikimedia Commons), les autres illustratives. Distances approximatives par quartier.'});
 Object.assign(T.en,{docTitle:'Marrakech Hotels | Riads, villas and residences — prices, places and booking',footer:'<b>Youssef Oumalk</b> © 2026 — Marrakech Hotels. Created and developed by Youssef Oumalk, Marrakech, Morocco 🇲🇦<br>Prices and ratings are indicative and vary by season and dates. Background photo: Koutoubia and the Atlas, Paul Macallan via Unsplash. Zellige strip: Aemazy via Wikimedia Commons. Some photos are real (Wikimedia Commons), others illustrative. Distances are approximate by area.'});
@@ -591,7 +618,7 @@ function setLang(l){ if(!T[l]) l='ar'; lang=l; store.set('youtechLang',l); docum
   document.getElementById('byLabel').textContent=t().by;
   document.getElementById('roleLabel').textContent='· '+t().role;
   sh.href='https://wa.me/?text='+encodeURIComponent(t().shareSiteMsg+' '+location.href);
-  document.getElementById('q').placeholder=t().search; document.getElementById('heroQ').placeholder=t().search; document.getElementById('heroKicker').textContent=t().heroKicker; document.getElementById('heroSearchBtn').textContent=t().heroSearch; document.getElementById('heroCount').textContent=t().heroCount; document.getElementById('heroTypes').textContent=t().heroTypes; document.getElementById('resetFilters').textContent=t().reset; document.getElementById('skipLink').textContent=t().skip;
+  document.getElementById('q').placeholder=t().search; document.getElementById('heroQ').placeholder=t().search; document.getElementById('heroKicker').textContent=t().heroKicker; document.getElementById('heroSearchBtn').textContent=t().heroSearch; document.getElementById('heroCount').textContent=t().heroCount; document.getElementById('heroTypes').textContent=t().heroTypes; document.getElementById('resetFilters').textContent=t().reset; document.getElementById('trustLine').textContent=t().trust; document.getElementById('guideOneDay').textContent=t().guideOneDay; document.getElementById('guideAll').textContent=t().guideAll; document.getElementById('toTop').setAttribute('aria-label',t().toTop); renderQuick(); document.getElementById('skipLink').textContent=t().skip;
   document.getElementById('q').setAttribute('aria-label',t().search); document.getElementById('heroQ').setAttribute('aria-label',t().search);
   document.getElementById('type').setAttribute('aria-label',t().allTypes); document.getElementById('stars').setAttribute('aria-label',t().allStars);
   areaSel.setAttribute('aria-label',t().allAreas); document.getElementById('service').setAttribute('aria-label',t().allServices);
@@ -871,6 +898,10 @@ function paintReviewStars(){[...reviewStars.children].forEach((b,i)=>{const on=i
 for(let i=1;i<=5;i++){const b=document.createElement('button');b.type='button';b.textContent='★';b.setAttribute('role','radio');b.setAttribute('aria-label',i+'/5');b.addEventListener('click',()=>{reviewRating=i;paintReviewStars();});reviewStars.appendChild(b);}
 paintReviewStars();
 document.getElementById('reviewForm').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('reviewName').value.trim(),r=document.getElementById('reviewText').value.trim();window.open('https://wa.me/212669731146?text='+encodeURIComponent(t().reviewMsg(reviewRating,n,r)),'_blank','noopener');});
+function renderQuick(){const box=document.getElementById('quickFilters');if(!box)return;box.innerHTML=t().quick.map(([label,val])=>'<button type="button" data-quick="'+val+'">'+label+'</button>').join('');box.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{box.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');['type','stars','area','service','sort'].forEach(id=>document.getElementById(id).value='');const v=b.dataset.quick;if(v){const [k,val]=v.split(':');document.getElementById(k).value=val;}render();document.getElementById('grid').scrollIntoView({behavior:'smooth',block:'start'});}));}
+const toTopBtn=document.getElementById('toTop');
+addEventListener('scroll',()=>toTopBtn.classList.toggle('show',scrollY>700),{passive:true});
+toTopBtn.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 applyTheme();
 setLang(lang);
 </script>
