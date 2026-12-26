@@ -376,6 +376,22 @@
     .guide-links a{flex:1 1 100%;justify-content:center;text-align:center}
   }
   @media print{#toTop,.quick-filters{display:none!important}}
+
+  /* Autocomplete: type one letter, choose a hotel */
+  .ac-box{position:fixed;z-index:300;background:#fffdf8;color:#2b2118;border:1px solid #e3c9a3;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.38);overflow-y:auto;max-height:min(62vh,480px);padding:6px;text-align:start}
+  .ac-box[hidden]{display:none}
+  .ac-item{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;border:0;background:transparent;color:inherit;font:inherit;text-align:start;padding:9px 12px;border-radius:12px;cursor:pointer}
+  .ac-item:hover,.ac-item.active{background:#fdf0dc}
+  .ac-item .ac-name{font-weight:800;line-height:1.3}
+  .ac-item .ac-name mark{background:#f6c453;color:#431407;border-radius:3px;padding:0 1px}
+  .ac-item .ac-meta{display:block;font-size:.83rem;color:#7a6a5c;font-weight:600;margin-top:2px}
+  .ac-item .ac-price{margin-inline-start:auto;flex:0 0 auto;font-weight:900;color:#7c2d12;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ac-empty{padding:16px;font-weight:700;color:#7a6a5c;text-align:center}
+  body.dark .ac-box{background:#2b2118;color:#f3e9dc;border-color:#5a4632}
+  body.dark .ac-item:hover,body.dark .ac-item.active{background:#3a2d20}
+  body.dark .ac-item .ac-meta,body.dark .ac-empty{color:#d8c3aa}
+  body.dark .ac-item .ac-price{color:#f0b27a}
+  @media print{.ac-box{display:none!important}}
 </style>
 </head>
 <body data-design-refresh="professional-polish-v2">
@@ -889,6 +905,97 @@ function render(){
 const heroQ=document.getElementById('heroQ'), mainQ=document.getElementById('q');
 heroQ.addEventListener('input',()=>{mainQ.value=heroQ.value;render();});
 mainQ.addEventListener('input',()=>{heroQ.value=mainQ.value;});
+
+/* Autocomplete: one letter shows hotel names to choose (ar/fr/en, mobile + keyboard) */
+const acBox=document.createElement('div');
+acBox.className='ac-box'; acBox.id='acBox'; acBox.hidden=true;
+acBox.setAttribute('role','listbox');
+document.body.appendChild(acBox);
+let acInput=null, acItems=[], acActive=-1;
+const acNorm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,' ').trim();
+const acLabel=()=>lang==='ar'?'اقتراحات الفنادق':lang==='fr'?'Suggestions d’hôtels':'Hotel suggestions';
+const acNone=()=>lang==='ar'?'ما لقينا حتى فندق بهاد الحرف':lang==='fr'?'Aucun hôtel pour cette lettre':'No hotel for this letter';
+function acPosition(){
+  if(!acInput||acBox.hidden) return;
+  const r=acInput.getBoundingClientRect(), w=Math.min(Math.max(r.width,300),innerWidth-24);
+  acBox.style.width=w+'px';
+  acBox.style.left=Math.max(12,Math.min(r.left,innerWidth-w-12))+'px';
+  acBox.style.top=(r.bottom+8)+'px';
+}
+function acClose(){
+  acBox.hidden=true; acActive=-1;
+  [heroQ,mainQ].forEach(i=>{i.setAttribute('aria-expanded','false');i.removeAttribute('aria-activedescendant');});
+}
+function acHighlight(name,q){
+  const i=acNorm(name).indexOf(q);
+  if(i<0) return esc(name);
+  return esc(name.slice(0,i))+'<mark>'+esc(name.slice(i,i+q.length))+'</mark>'+esc(name.slice(i+q.length));
+}
+function acShow(input){
+  acInput=input;
+  const q=acNorm(input.value);
+  if(!q){acClose();return;}
+  acItems=hotels
+    .map(h=>({h,n:acNorm(h.name),a:acNorm(areaName(h.area))}))
+    .filter(x=>x.n.includes(q)||x.a.includes(q))
+    .sort((x,y)=>(x.n.startsWith(q)?0:1)-(y.n.startsWith(q)?0:1)||y.h.stars-x.h.stars)
+    .slice(0,8).map(x=>x.h);
+  acActive=-1;
+  acBox.setAttribute('aria-label',acLabel());
+  acBox.innerHTML=acItems.length?acItems.map((h,i)=>
+    '<button type="button" class="ac-item" role="option" aria-selected="false" id="ac-opt-'+i+'" data-ac="'+i+'">'
+    +'<span><span class="ac-name">'+acHighlight(h.name,q)+'</span>'
+    +'<span class="ac-meta">'+'★'.repeat(h.stars)+' · '+esc(t()[h.type||'hotel'])+' · 📍 '+esc(areaName(h.area))+'</span></span>'
+    +'<span class="ac-price">'+fmt(priceRange(h)[0])+' MAD</span></button>').join('')
+    :'<div class="ac-empty">'+acNone()+'</div>';
+  acBox.hidden=false;
+  input.setAttribute('aria-expanded','true');
+  acPosition();
+  acBox.querySelectorAll('[data-ac]').forEach(b=>{
+    b.addEventListener('pointerdown',e=>{e.preventDefault();acPick(+b.dataset.ac);});
+    b.addEventListener('mouseenter',()=>acSetActive(+b.dataset.ac));
+  });
+}
+function acSetActive(i){
+  acActive=i;
+  acBox.querySelectorAll('.ac-item').forEach((b,j)=>{
+    b.classList.toggle('active',j===i);
+    b.setAttribute('aria-selected',j===i?'true':'false');
+    if(j===i)b.scrollIntoView({block:'nearest'});
+  });
+  if(acInput&&i>=0)acInput.setAttribute('aria-activedescendant','ac-opt-'+i);
+}
+function acPick(i){
+  const h=acItems[i]; if(!h)return;
+  heroQ.value=h.name; mainQ.value=h.name;
+  acClose(); render();
+  document.getElementById('grid').scrollIntoView({behavior:'smooth',block:'start'});
+}
+[heroQ,mainQ].forEach(input=>{
+  input.setAttribute('role','combobox');
+  input.setAttribute('aria-autocomplete','list');
+  input.setAttribute('aria-controls','acBox');
+  input.setAttribute('aria-expanded','false');
+  input.setAttribute('autocomplete','off');
+  input.addEventListener('input',()=>acShow(input));
+  input.addEventListener('focus',()=>{if(input.value.trim())acShow(input);});
+  input.addEventListener('keydown',e=>{
+    if(acBox.hidden||!acItems.length){
+      if(e.key==='ArrowDown'&&input.value.trim()){e.preventDefault();acShow(input);acSetActive(0);}
+      return;
+    }
+    if(e.key==='ArrowDown'){e.preventDefault();acSetActive((acActive+1)%acItems.length);}
+    else if(e.key==='ArrowUp'){e.preventDefault();acSetActive((acActive-1+acItems.length)%acItems.length);}
+    else if(e.key==='Enter'&&acActive>=0){e.preventDefault();acPick(acActive);}
+    else if(e.key==='Escape'){acClose();}
+    else if(e.key==='Tab'){acClose();}
+  });
+});
+document.addEventListener('pointerdown',e=>{
+  if(!acBox.hidden&&!acBox.contains(e.target)&&e.target!==heroQ&&e.target!==mainQ)acClose();
+});
+addEventListener('resize',acPosition);
+addEventListener('scroll',()=>{if(!acBox.hidden)acPosition();},{passive:true});
 document.getElementById('heroSearchForm').addEventListener('submit',e=>{e.preventDefault();mainQ.value=heroQ.value;render();document.getElementById('grid').scrollIntoView({behavior:'smooth',block:'start'});});
 document.getElementById('resetFilters').addEventListener('click',()=>{['q','heroQ'].forEach(id=>document.getElementById(id).value='');['type','stars','area','service','sort'].forEach(id=>document.getElementById(id).value='');document.getElementById('favOnly').checked=false;render();});
 ['q','type','stars','area','service','sort','favOnly','nights'].forEach(id=>document.getElementById(id).addEventListener('input', render));
